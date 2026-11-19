@@ -58,4 +58,5 @@ dependencies {
     implementation("com.google.android.gms:play-services-games-v2:20.1.2")
     implementation("com.google.android.gms:play-services-ads:23.6.0")
     implementation("com.google.android.play:integrity:1.4.0")
+    implementation("com.unity3d.ads:unity-ads:4.12.5")
 }

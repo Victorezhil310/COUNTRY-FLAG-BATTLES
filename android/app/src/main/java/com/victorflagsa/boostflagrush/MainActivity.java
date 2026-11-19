@@ -31,6 +31,8 @@ import com.google.android.gms.games.PlayGamesSdk;
 import com.google.android.play.core.integrity.IntegrityManager;
 import com.google.android.play.core.integrity.IntegrityManagerFactory;
 import com.google.android.play.core.integrity.IntegrityTokenRequest;
+import com.unity3d.ads.IUnityAdsInitializationListener;
+import com.unity3d.ads.UnityAds;
 
 import java.util.Locale;
 
@@ -57,6 +59,20 @@ public class MainActivity extends Activity {
             loadAppOpenAd();
         });
 
+        // Initialize Unity Ads (Demo/Test Mode = true)
+        UnityAds.initialize(
+                getApplicationContext(),
+                getString(R.string.unity_game_id),
+                true,
+                new IUnityAdsInitializationListener() {
+                    @Override
+                    public void onInitializationComplete() {}
+
+                    @Override
+                    public void onInitializationFailed(UnityAds.UnityAdsInitializationError error, String message) {}
+                }
+        );
+
         webView = new WebView(this);
         webView.setBackgroundColor(Color.BLACK);
 
@@ -78,6 +94,7 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new AdMobBridge(), "AdMobBridge");
         webView.addJavascriptInterface(new IntegrityBridge(), "IntegrityBridge");
         webView.addJavascriptInterface(new FeedbackBridge(), "FeedbackBridge");
+        webView.addJavascriptInterface(new UnityAdsBridge(), "UnityAdsBridge");
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
@@ -292,6 +309,27 @@ public class MainActivity extends Activity {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.feedback_url)));
                     startActivity(intent);
+                } catch (Exception ignored) {}
+            });
+        }
+    }
+
+    private class UnityAdsBridge {
+
+        @JavascriptInterface
+        public void showInterstitial() {
+            runOnUiThread(() -> {
+                try {
+                    UnityAds.show(MainActivity.this, getString(R.string.unity_interstitial_id));
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public void showRewarded() {
+            runOnUiThread(() -> {
+                try {
+                    UnityAds.show(MainActivity.this, getString(R.string.unity_rewarded_id));
                 } catch (Exception ignored) {}
             });
         }
