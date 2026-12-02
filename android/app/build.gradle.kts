@@ -19,8 +19,8 @@ android {
         applicationId = "com.victorflagsa.boostflagrush"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.0.0.0"
+        versionCode = 4
+        versionName = "4.0.0.0"
     }
 
     signingConfigs {
