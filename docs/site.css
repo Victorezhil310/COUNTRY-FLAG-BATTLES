@@ -28,9 +28,9 @@ header {
   background: rgba(11, 5, 24, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  padding: 14px 20px;
+  padding: 10px 16px;
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
@@ -39,20 +39,20 @@ header {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--accent);
 }
 
 .brand b {
-  font-size: 18px;
+  font-size: 17px;
   letter-spacing: 1px;
 }
 
 .brand .v-badge {
   background: var(--glow);
   color: #100424;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 4px;
@@ -61,7 +61,7 @@ header {
 
 header nav {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -69,7 +69,7 @@ header nav {
 header nav a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   transition: color 0.2s;
 }
@@ -81,48 +81,36 @@ header nav a:hover, header nav a.active {
 main {
   max-width: 880px;
   margin: 0 auto;
-  padding: 34px 20px 80px;
+  padding: 24px 16px 60px;
 }
 
 h1 {
-  font-size: 32px;
+  font-size: 30px;
   margin: 0 0 6px;
-  letter-spacing: 0.5px;
   color: #ffffff;
 }
 
 h2 {
-  font-size: 22px;
-  margin: 34px 0 12px;
+  font-size: 20px;
+  margin: 28px 0 10px;
   color: var(--glow);
   border-bottom: 1px solid var(--line);
   padding-bottom: 6px;
 }
 
-h3 {
-  font-size: 18px;
-  margin: 22px 0 8px;
-  color: var(--accent);
-}
-
 p.lead {
   color: var(--muted);
-  margin: 0 0 26px;
-  font-size: 17px;
+  margin: 0 0 20px;
+  font-size: 16px;
 }
 
 .card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 22px 24px;
-  margin: 20px 0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 18px 0;
   box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-}
-
-.card.warn {
-  border-color: #6b4a12;
-  background: #241703;
 }
 
 .card.info {
@@ -131,11 +119,11 @@ p.lead {
 }
 
 ul, ol {
-  padding-left: 22px;
+  padding-left: 20px;
 }
 
 li {
-  margin: 8px 0;
+  margin: 6px 0;
 }
 
 a {
@@ -152,22 +140,13 @@ code {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 2px 6px;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--accent);
-}
-
-.placeholder {
-  background: #2a1440;
-  border: 1px dashed var(--glow);
-  border-radius: 8px;
-  padding: 2px 8px;
-  color: #ffd98a;
-  font-weight: 700;
 }
 
 /* Form controls for contact page */
 .form-group {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .form-group label {
@@ -179,7 +158,7 @@ code {
 
 .form-group input, .form-group textarea, .form-group select {
   width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   background: #0d051c;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -188,137 +167,156 @@ code {
   outline: none;
 }
 
-.form-group input:focus, .form-group textarea:focus {
-  border-color: var(--glow);
-  box-shadow: 0 0 10px rgba(192, 140, 255, 0.3);
-}
-
 .btn {
   display: inline-block;
   background: linear-gradient(135deg, #ffe25f, #ffaa5c);
   color: #110524;
   font-weight: 800;
-  padding: 12px 24px;
+  padding: 10px 20px;
   border-radius: 8px;
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s, opacity 0.15s;
 }
 
-.btn:hover {
-  opacity: 0.95;
-  transform: translateY(-1px);
-}
-
-/* Policy Safe Ad Container Styles */
-.ad-container {
-  margin: 24px auto;
-  text-align: center;
-  max-width: 100%;
-  clear: both;
-}
-
-.ad-label {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.ad-box {
-  background: rgba(19, 9, 40, 0.6);
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-  min-height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  overflow: hidden;
-}
-
-/* GDPR / CCPA Cookie Consent Banner */
-#cookieConsentBanner {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
-  background: #140828;
-  border-top: 2px solid var(--glow);
-  padding: 16px 24px;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+/* ================= Real Ad Banner Styling ================= */
+.real-ad-banner {
+  width: 100%;
+  max-width: 720px;
+  margin: 10px auto;
+  background: linear-gradient(135deg, #1b0a38 0%, #0d041e 100%);
+  border: 1px solid #3d1f6d;
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
 }
 
-#cookieConsentBanner p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink);
-  max-width: 780px;
+.real-ad-banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 10% 20%, rgba(255, 226, 95, 0.08) 0%, transparent 60%);
+  pointer-events: none;
 }
 
-.cookie-btn-group {
+.ad-left-content {
   display: flex;
+  align-items: center;
   gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
-.cookie-btn {
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  border: none;
-}
-
-.cookie-btn.accept {
-  background: var(--accent);
+.ad-badge-tag {
+  background: #ffe25f;
   color: #110524;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
 }
 
-.cookie-btn.decline {
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--muted);
+.ad-icon-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #2a1250;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
 }
 
+.ad-text-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ad-title-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
+.ad-desc-text {
+  font-size: 11px;
+  color: #bfa8e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 2px 0 0;
+}
+
+.ad-cta-button {
+  background: linear-gradient(135deg, #2ed573, #10ac84);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(46, 213, 115, 0.3);
+  transition: transform 0.15s, opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.ad-cta-button:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+.ad-info-close {
+  font-size: 11px;
+  color: #7a63a6;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 2px;
+}
+
+/* Footer on pages */
 footer {
   border-top: 1px solid var(--line);
-  margin-top: 50px;
-  padding: 30px 20px;
+  margin-top: 40px;
+  padding: 20px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
 }
 
 footer .footer-links {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 footer .footer-links a {
   color: var(--muted);
-  font-weight: 500;
   text-decoration: none;
+  font-size: 12px;
 }
 
 footer .footer-links a:hover {
   color: var(--accent);
-}
-
-.updated {
-  font-size: 13px;
-  color: var(--muted);
 }
