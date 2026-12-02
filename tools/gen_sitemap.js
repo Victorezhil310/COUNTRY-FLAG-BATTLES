@@ -6,15 +6,16 @@ let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sit
 const pages = [
   { loc: "https://countryflagbattles.vercel.app/", priority: "1.0", changefreq: "daily" },
   { loc: "https://countryflagbattles.vercel.app/index.html", priority: "0.9", changefreq: "daily" },
-  { loc: "https://countryflagbattles.vercel.app/about", priority: "0.8", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/about.html", priority: "0.7", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/privacy", priority: "0.9", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/about.html", priority: "0.8", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/privacy-policy.html", priority: "0.9", changefreq: "monthly" },
   { loc: "https://countryflagbattles.vercel.app/privacy.html", priority: "0.8", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/privacy-policy.html", priority: "0.8", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/terms", priority: "0.7", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/terms.html", priority: "0.6", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/contact", priority: "0.7", changefreq: "monthly" },
-  { loc: "https://countryflagbattles.vercel.app/contact.html", priority: "0.6", changefreq: "monthly" }
+  { loc: "https://countryflagbattles.vercel.app/terms.html", priority: "0.8", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/terms-and-conditions.html", priority: "0.7", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/cookie-policy.html", priority: "0.8", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/community-guidelines.html", priority: "0.7", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/dmca.html", priority: "0.7", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/copyright.html", priority: "0.7", changefreq: "monthly" },
+  { loc: "https://countryflagbattles.vercel.app/contact.html", priority: "0.8", changefreq: "monthly" }
 ];
 
 for (const p of pages) {

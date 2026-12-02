@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie Policy — Boost Flag Rush v4.0 (Country Flags 07)</title>
+<meta name="description" content="Cookie Policy for Boost Flag Rush v4.0. Learn how we use cookies, local storage, and Google AdSense tracking technology.">
+<meta name="keywords" content="cookie policy, boost flag rush cookies, google adsense cookies, gdpr cookie policy">
+<link rel="canonical" href="https://countryflagbattles.vercel.app/cookie-policy.html">
+<meta name="google-site-verification" content="jB7KWi0KVbmD2NFHngwnXnvdq8IM2apWhEtgccd8cq8">
+<meta name="google-site-verification" content="-nL85juUcE0o48CM-D_4I4YDGWaBoP1PN6BFCYSphl0">
+<meta name="google-adsense-account" content="ca-pub-3286584236618316">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3286584236618316" crossorigin="anonymous"></script>
+<script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
+<link href="site.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<amp-auto-ads type="adsense" data-ad-client="ca-pub-3286584236618316"></amp-auto-ads>
+
+<header>
+  <a href="index.html" class="brand">
+    <b>BOOST FLAG RUSH</b>
+    <span class="v-badge">v4.0 PRO</span>
+  </a>
+  <nav>
+    <a href="index.html">Play</a>
+    <a href="about.html">About</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="cookie-policy.html" class="active">Cookie Policy</a>
+    <a href="community-guidelines.html">Guidelines</a>
+    <a href="dmca.html">DMCA Policy</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Cookie Policy</h1>
+  <p class="lead">Boost Flag Rush v4.0 · Effective Date: November 6, 2026</p>
+
+  <h2>1. What Are Cookies?</h2>
+  <p>Cookies are small text files that websites save on your computer or mobile device when you visit them. They allow the website to remember your preferences (such as high scores, sound settings, or cookie consent state) over time.</p>
+
+  <h2>2. Types of Cookies We Use</h2>
+  <ul>
+    <li><strong>Essential Local Storage:</strong> Used to store your gameplay settings (sound ON/OFF, chosen theme, high scores) and your cookie consent response (`cookieConsent`). These are strictly necessary for site operation.</li>
+    <li><strong>Google AdSense Advertising Cookies:</strong> Google uses cookies (such as DART cookies and `__gads` or `__gpi` tokens) to serve relevant, policy-safe ads to visitors based on previous web interactions.</li>
+    <li><strong>Analytics Cookies:</strong> Standard web host analytics (Vercel / GitHub Pages) to measure general traffic volume without storing personally identifiable information.</li>
+  </ul>
+
+  <div class="ad-container">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; height:90px;"
+           data-ad-client="ca-pub-3286584236618316"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <h2>3. Managing & Disabling Cookies</h2>
+  <p>You can manage your cookie preferences at any time:</p>
+  <ul>
+    <li><strong>In-App Banner:</strong> Use the cookie banner at the bottom of our pages to accept all or opt into essential cookies only.</li>
+    <li><strong>Browser Settings:</strong> You can block or clear cookies through your web browser settings (Chrome, Firefox, Safari, Edge). Note that disabling essential local storage may reset your local high score preferences.</li>
+    <li><strong>Google Ad Settings:</strong> Opt out of personalized Google advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+  </ul>
+
+  <h2>4. Contact Information</h2>
+  <p>For any questions regarding our Cookie Policy, please reach out through our <a href="contact.html">Contact Page</a>.</p>
+
+  <p class="updated">Last Updated: November 6, 2026 · Boost Flag Rush Version 4.0</p>
+</main>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home / Play</a> ·
+    <a href="about.html">About Us</a> ·
+    <a href="privacy-policy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms & Conditions</a> ·
+    <a href="cookie-policy.html">Cookie Policy</a> ·
+    <a href="community-guidelines.html">Community Guidelines</a> ·
+    <a href="dmca.html">DMCA Policy</a> ·
+    <a href="contact.html">Contact Us</a>
+  </div>
+  <div>Boost Flag Rush v4.0 · Country Flags 07 Series · Developed by Victor Ezhil</div>
+  <div class="updated" style="margin-top:6px;">Google AdSense Compliant & Verifiable Publisher: ca-pub-3286584236618316</div>
+</footer>
+
+<div id="cookieConsentBanner" style="display:none;">
+  <p>We use cookies and Google AdSense to personalize content, analyze traffic, and display policy-safe advertisements. By clicking "Accept All", you consent to our use of cookies according to our <a href="cookie-policy.html">Cookie Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  <div class="cookie-btn-group">
+    <button class="cookie-btn accept" onclick="acceptCookies()">Accept All</button>
+    <button class="cookie-btn decline" onclick="declineCookies()">Essential Only</button>
+  </div>
+</div>
+<script>
+  function checkCookieConsent() {
+    if (!localStorage.getItem('cookieConsent')) {
+      document.getElementById('cookieConsentBanner').style.display = 'flex';
+    }
+  }
+  function acceptCookies() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    document.getElementById('cookieConsentBanner').style.display = 'none';
+  }
+  function declineCookies() {
+    localStorage.setItem('cookieConsent', 'declined');
+    document.getElementById('cookieConsentBanner').style.display = 'none';
+  }
+  window.addEventListener('load', checkCookieConsent);
+</script>
+</body>
+</html>

@@ -3,24 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0b0518">
+<meta name="description" content="BOOST FLAG RUSH v4.0 — The ultimate 196 country flag physics arena survival battle game. Play offline or online with real-time commentary, custom flags, and policy-safe AdSense integration.">
+<meta name="keywords" content="boost flag rush, flag rush game, country flag arena, country flags 07, flag battle royale, geography game">
+<link rel="canonical" href="https://countryflagbattles.vercel.app/index.html">
 <meta name="google-adsense-account" content="ca-pub-3286584236618316">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3286584236618316" crossorigin="anonymous"></script>
 <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
-<title>BOOST FLAG RUSH — Country Flag Arena</title>
+<title>BOOST FLAG RUSH v4.0 — Country Flag Arena Game</title>
 <style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/montserrat-var.woff2") format("woff2")}</style>
+<link href="site.css" rel="stylesheet">
 <style>
-  html,body{margin:0;width:100%;height:100%;height:100dvh;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-  body{display:flex;align-items:center;justify-content:center}
-  canvas{display:block;cursor:pointer}
-  #countrySearch{position:fixed;z-index:2;display:none;padding:0 14px;border:2px solid #c08cff;border-radius:10px;background:#111;color:#fff;font:700 18px Montserrat,Arial,sans-serif;outline:none;touch-action:auto;user-select:text;-webkit-user-select:text}
+  html,body{margin:0;width:100%;height:100%;background:#0b0518;color:#fff;overflow-x:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .game-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:100vh;padding-bottom:60px}
+  .canvas-container{position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto}
+  canvas{display:block;cursor:pointer;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
+  #countrySearch{position:fixed;z-index:1000;display:none;padding:0 14px;border:2px solid #c08cff;border-radius:10px;background:#111;color:#fff;font:700 18px Montserrat,Arial,sans-serif;outline:none;touch-action:auto;user-select:text;-webkit-user-select:text}
   #countrySearch:focus{box-shadow:0 0 14px #c08cff}
+  .ad-slot-wrapper{width:100%;max-width:720px;margin:12px auto;padding:0 10px;text-align:center}
 </style>
 </head>
 <body>
 <amp-auto-ads type="adsense" data-ad-client="ca-pub-3286584236618316"></amp-auto-ads>
-<canvas id="c"></canvas>
-<input id="countrySearch" type="search" autocomplete="off" autocapitalize="words" aria-label="Search for a country to add">
+
+<header>
+  <a href="index.html" class="brand">
+    <b>BOOST FLAG RUSH</b>
+    <span class="v-badge">v4.0 PRO</span>
+  </a>
+  <nav>
+    <a href="index.html" class="active">Play</a>
+    <a href="about.html">About</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="cookie-policy.html">Cookie Policy</a>
+    <a href="community-guidelines.html">Guidelines</a>
+    <a href="dmca.html">DMCA Policy</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="game-wrapper">
+  <!-- Top Policy Safe Ad Slot -->
+  <div class="ad-slot-wrapper">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; height:90px;"
+           data-ad-client="ca-pub-3286584236618316"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <div class="canvas-container">
+    <canvas id="c"></canvas>
+    <input id="countrySearch" type="search" autocomplete="off" autocapitalize="words" aria-label="Search for a country to add">
+  </div>
+
+  <!-- Bottom Policy Safe Ad Slot -->
+  <div class="ad-slot-wrapper">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-box">
+      <ins class="adsbygoogle"
+           style="display:block; width:100%; height:90px;"
+           data-ad-client="ca-pub-3286584236618316"
+           data-ad-slot="0987654321"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home / Play</a> ·
+      <a href="about.html">About Us</a> ·
+      <a href="privacy-policy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms & Conditions</a> ·
+      <a href="cookie-policy.html">Cookie Policy</a> ·
+      <a href="community-guidelines.html">Community Guidelines</a> ·
+      <a href="dmca.html">DMCA Policy</a> ·
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div>Boost Flag Rush v4.0 · Country Flags 07 Series · Developed by Victor Ezhil</div>
+    <div class="updated" style="margin-top:6px;">Google AdSense Compliant & Verifiable Publisher: ca-pub-3286584236618316</div>
+  </footer>
+</div>
+
+<div id="cookieConsentBanner" style="display:none;">
+  <p>We use cookies and Google AdSense to personalize content, analyze traffic, and display policy-safe advertisements. By clicking "Accept All", you consent to our use of cookies according to our <a href="cookie-policy.html">Cookie Policy</a> and <a href="privacy-policy.html">Privacy Policy</a>.</p>
+  <div class="cookie-btn-group">
+    <button class="cookie-btn accept" onclick="acceptCookies()">Accept All</button>
+    <button class="cookie-btn decline" onclick="declineCookies()">Essential Only</button>
+  </div>
+</div>
+
 <script>
 "use strict";
 /* ======================= CONFIG ======================= */
@@ -66,7 +146,9 @@ const countrySearch = document.getElementById("countrySearch");
 let S = 1, DPR = 1;
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  S = Math.min(innerWidth / W, innerHeight / H);
+  const maxW = Math.min(window.innerWidth - 20, 720);
+  const maxH = Math.min(window.innerHeight - 180, 1280);
+  S = Math.min(maxW / W, maxH / H);
   cv.style.width = (W * S) + "px"; cv.style.height = (H * S) + "px";
   cv.width = Math.round(W * S * DPR); cv.height = Math.round(H * S * DPR);
   positionCountrySearch();
@@ -137,7 +219,6 @@ function initAudio() {
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     master = AC.createGain(); master.gain.value = soundOn ? 0.8 : 0; master.connect(AC.destination);
-    // low black-hole hum
     const hum = AC.createGain(); hum.gain.value = 0.025; hum.connect(master);
     [55, 82.5].forEach(f => { const o = AC.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(hum); o.start(); });
   } catch (e) { AC = null; }
@@ -157,7 +238,7 @@ function sLand() { tone(1500 + Math.random() * 300, 0.04, "square", 0.02); }
 function sBeep(f) { tone(f, 0.18, "square", 0.08); }
 function sFanfare() { [523, 659, 784, 1047].forEach((f, i) => { tone(f, 0.35, "triangle", 0.14, null, i * 0.13); tone(f / 2, 0.35, "sine", 0.08, null, i * 0.13); }); tone(1047, 0.9, "triangle", 0.12, null, 0.55); }
 
-/* ---------- FUNNY EMOTION SOUNDS (anger / cry / smile) ---------- */
+/* ---------- FUNNY EMOTION SOUNDS ---------- */
 function blip(freq, at, dur, type, vol, glideTo, vibHz, vibDepth) {
   if (!AC || !soundOn) return;
   const o = AC.createOscillator(), g = AC.createGain();
@@ -173,20 +254,20 @@ function blip(freq, at, dur, type, vol, glideTo, vibHz, vibDepth) {
   g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   o.connect(g); g.connect(master); o.start(at); o.stop(at + dur + 0.05);
 }
-function sAngry() {                                   // cartoon growl + snarl
+function sAngry() {
   if (!AC || !soundOn) return; const t = AC.currentTime;
   blip(190, t, 0.45, "sawtooth", 0.15, 78, 27, 0.14);
   blip(95, t, 0.5, "square", 0.06, 62, 17, 0.07);
   blip(330, t + 0.03, 0.16, "sawtooth", 0.09, 150, 32, 0.2);
 }
-function sCry() {                                     // "boo-hoo-hoo" sobbing
+function sCry() {
   if (!AC || !soundOn) return; const t = AC.currentTime;
   [[0, 640, 430], [0.3, 720, 470], [0.62, 660, 360]].forEach(([d, f0, f1]) => {
     blip(f0, t + d, 0.28, "triangle", 0.13, f1, 9, 0.1);
     blip(f0 * 2, t + d, 0.24, "sine", 0.035, f1 * 2, 12, 0.08);
   });
 }
-function sLaugh() {                                   // hihihihi giggle
+function sLaugh() {
   if (!AC || !soundOn) return; const t = AC.currentTime;
   [880, 1000, 1120, 1240, 1360, 1200].forEach((f, i) => blip(f, t + i * 0.085, 0.07, "triangle", 0.09, f * 1.08));
   blip(1420, t + 0.55, 0.18, "sine", 0.07, 900, 14, 0.06);
@@ -293,7 +374,7 @@ function speak(text, cb) {
     setTimeout(() => { if (cb) cb(); }, 1600 + text.length * 50);
     return;
   }
-  if (!cb && speechQueue.length > 2) return;   // never let reactions jam the queue
+  if (!cb && speechQueue.length > 2) return;
   speechQueue.push({text, cb});
   processSpeechQueue();
 }
@@ -445,7 +526,6 @@ function closeSearch() {
 }
 function setupRound() {
   applyDifficulty();
-  // Progressive difficulty in infinite mode
   if (infiniteMode) {
     infiniteRound++;
     const progressiveBoost = Math.min(5, 1 + infiniteRound * 0.05);
@@ -464,7 +544,6 @@ function setupRound() {
   dir = round % 2 ? 1 : -1;
   gapA = -Math.PI / 2 + (Math.random() - 0.5) * 2;
   roundT = 0; elimCount = 0; anims = []; done = []; winner = null; showLike = false; particles = []; confetti = []; reactions = [];
-  // hex grid spawn
   const pts = [], sp = 2 * RF + 3;
   for (let y = -RR; y <= RR; y += sp * 0.866) for (let x = -RR; x <= RR; x += sp) {
     const ox = x + ((Math.round((y + RR) / (sp * 0.866)) % 2) ? sp / 2 : 0);
@@ -493,7 +572,6 @@ function step(dt) {
   const turbo = boostT > 0;
   const cfg = DIFFICULTY_CONFIG[difficulty];
   roundT += dt;
-  // Once every GAP_EVENT_PERIOD seconds the gap parks at the top, wide open, for a free escape window.
   const hold = roundT % GAP_EVENT_PERIOD >= GAP_EVENT_PERIOD - GAP_EVENT_HOLD;
   if (hold) {
     gapA += angDiff(-Math.PI / 2, gapA) * Math.min(1, 7 * dt);
@@ -501,7 +579,6 @@ function step(dt) {
   } else {
     gapA += dir * OMEGA * dt * (turbo ? cfg.boostMult : 1);
     if (AUTO_GAP) {
-      // oscillate gap size between GAP_MIN and GAP_MAX using global time T
       const amp = 0.5 + 0.5 * Math.sin(T * GAP_OPEN_SPEED);
       GAP_HALF = Math.min(GAP_MAX, (GAP_MIN + (GAP_MAX - GAP_MIN) * amp) * (turbo ? 1.4 : 1));
     }
@@ -513,7 +590,6 @@ function step(dt) {
     f.av -= f.a * 6 * dt; f.av *= 1 - 1.5 * dt; f.a += f.av * dt;
   }
   const radius = flagRadius();
-  // sort & sweep flag-flag collisions
   for (let i = 1; i < alive.length; i++) { const f = alive[i]; let j = i - 1; while (j >= 0 && alive[j].x > f.x) { alive[j + 1] = alive[j]; j--; } alive[j + 1] = f; }
   const D = 2 * radius;
   for (let i = 0; i < alive.length; i++) {
@@ -536,7 +612,6 @@ function step(dt) {
         } }
     }
   }
-  // The moving opening is the only exit; crossing it eliminates a flag.
   const inner = RR - TH / 2 - radius, escaped = [];
   for (const f of alive) {
     const dx = f.x - CX, dy = f.y - CY, d = Math.hypot(dx, dy);
@@ -578,7 +653,6 @@ function capture(f) {
   const emo = pickEmotion();
   emote(emo, f.x, f.y - 10, {size: 46});
   announceFlag(f.ct.n, emo);
-  // Scoring
   combo++;
   if (combo > maxCombo) maxCombo = combo;
   score += 10 * combo * difficultyLevel;
@@ -618,11 +692,9 @@ function declareWinner() {
   try { if (NativeTts) NativeTts.stop(); } catch (e) {}
   activeSpeech = null;
   sFanfare();
-  // Random funny emotion for winner
   const winnerEmotions = ["smile", "laugh", "cool", "love", "party", "star"];
   const winnerEmo = winnerEmotions[Math.floor(Math.random() * winnerEmotions.length)];
   emote(winnerEmo, CX, CY - 70, {life: 2.0, size: 100});
-  // Funny reactions from eliminated flags
   const runners = done.slice(-4);
   const runnerEmotions = ["cry", "anger", "shock", "fire"];
   runners.forEach((f, i) => {
@@ -670,7 +742,6 @@ function ellipsize(s, maxW, size, weight = 700) {
 function drawFlag(tex, x, y, w, h, ang, wave, ph, alpha = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = alpha;
   ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(-w / 2 + 2, -h / 2 + 3, w, h);
-  // Slicing a 34px flag into wave strips cost ~12ms a frame and the ripple was a pixel or two tall.
   if (!wave || w < 48) ctx.drawImage(tex.cv, -w / 2, -h / 2, w, h);
   else {
     const n = Math.max(4, Math.min(32, Math.round(w / 5))), sw = w / n, sws = tex.cv.width / n, k = 5.4 / n;
@@ -681,8 +752,6 @@ function drawFlag(tex, x, y, w, h, ang, wave, ph, alpha = 1) {
   }
   ctx.restore();
 }
-// ~16 panels are drawn per frame and each one carried a shadowBlur; bake each distinct
-// size once and blit it. Text is still drawn live on top, so labels stay correct.
 const PANEL_PAD = 26, panelCache = new Map();
 function panel(x, y, w, h, r = 26) {
   const key = pal.name + "|" + Math.round(w) + "x" + Math.round(h) + "|" + r;
@@ -741,7 +810,6 @@ function drawBG() {
     bgCacheKey = key;
   }
   ctx.drawImage(bgCache, 0, 0);
-  // Twinkle a quarter of the field instead of redrawing all 140 stars every frame.
   ctx.fillStyle = "#fff";
   for (let i = 0; i < stars.length; i += 4) {
     const s = stars[i];
@@ -751,7 +819,6 @@ function drawBG() {
   ctx.globalAlpha = 1;
 }
 function drawTop() {
-  // winners
   panel(30, 18, 404, 190);
   txt("WINNERS", 232, 44, 24, "#fff", "center", 800, 5);
   const list = winners.slice(0, 6);
@@ -763,7 +830,6 @@ function drawTop() {
     txt(ellipsize(w.ct.n, 110, 15), x + 44, y - 6, 15, "#fff", "left", 700);
     txt("ROUND " + w.round, x + 44, y + 10, 10, pal.accent, "left", 800, 1);
   });
-  // flags left
   panel(456, 18, 234, 190);
   txt("FLAGS", 573, 42, 24, "#fff", "center", 800, 5);
   txt("LEFT", 573, 68, 24, "#fff", "center", 800, 5);
@@ -773,7 +839,7 @@ function drawTop() {
   const left = alive.length;
   rr(ctx, 474, 184, 198, 9, 4.5); ctx.fillStyle = "rgba(255,255,255,0.2)"; ctx.fill();
   rr(ctx, 474, 184, Math.max(9, 198 * left / roundFlagTotal), 9, 4.5); ctx.fillStyle = pal.accent; ctx.fill();
-  // buttons
+
   button(BTN.pause, phase === "start" ? "RUN" : paused ? "RESUME" : "PAUSE");
   button(BTN.sound, soundOn ? "SOUND ON" : "SOUND OFF");
   button(BTN.speed, speed + "×");
@@ -788,8 +854,7 @@ function drawTop() {
   button(BTN.difficulty, difficulty.toUpperCase());
   button(BTN.infinite, infiniteMode ? "∞ ON" : "∞ OFF");
 }
-// The blurred glow is the most expensive thing on screen, so bake it (with the arena floor)
-// into one plate and rotate that, instead of stroking two shadowBlur passes 60 times a second.
+
 const RP_PAD = 74, RP_SIZE = (RR + RP_PAD) * 2;
 let ringPlate = null, ringPlateKey = "";
 function buildRingPlate(halfAngle) {
@@ -807,8 +872,7 @@ function buildRingPlate(halfAngle) {
 }
 
 function drawArena() {
-  // Inner arena and the single moving exit.
-  const bucket = Math.round(GAP_HALF * 180 / Math.PI / 2) * 2;      // 2 degrees is invisible, but cuts rebuilds to ~1/s
+  const bucket = Math.round(GAP_HALF * 180 / Math.PI / 2) * 2;
   const key = pal.name + pal.glow + pal.border + bucket;
   if (key !== ringPlateKey) { buildRingPlate(bucket * Math.PI / 180); ringPlateKey = key; }
   ctx.save();
@@ -846,7 +910,6 @@ function drawSearch() {
   ctx.fillRect(0, 0, W, H);
   panel(CX - 200, 150, 400, 500, 30);
   txt("ADD COUNTRY FLAG", CX, 190, 26, pal.accent, "center", 900, 2);
-  // Input box
   rr(ctx, CX - 180, 220, 360, 50, 12);
   ctx.fillStyle = "#111";
   ctx.fill();
@@ -854,7 +917,6 @@ function drawSearch() {
   ctx.strokeStyle = pal.border;
   ctx.stroke();
   txt("Search country name, then tap a result", CX, 248, 14, "rgba(255,255,255,0.55)", "center", 600);
-  // Results
   if (searchResults.length === 0 && searchInput.length >= 2) {
     txt("No countries found", CX, 350, 18, "rgba(255,255,255,0.5)", "center", 600);
   } else if (searchInput.length < 2) {
@@ -896,7 +958,6 @@ function drawWinner() {
   const u = Math.min(1, winT / 1.2), e = 1 - Math.pow(1 - u, 3);
   const x = winner.sx + (CX - winner.sx) * e, y = winner.sy + (CY - 10 - winner.sy) * e;
   const [bw, bh] = dims(winner.ct.tex, 190 * flagScale, 150 * flagScale), sc = 0.18 + 0.82 * e;
-  // rays
   ctx.save(); ctx.translate(x, y); ctx.rotate(T * 0.6); ctx.globalAlpha = 0.28 * e;
   for (let i = 0; i < 14; i++) { ctx.rotate(Math.PI * 2 / 14); ctx.fillStyle = i % 2 ? pal.accent : "#fff";
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-22, -280); ctx.lineTo(22, -280); ctx.closePath(); ctx.fill(); }
@@ -1049,12 +1110,10 @@ cv.addEventListener("pointerdown", e => {
   const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H;
   initAudio(); if (AC && AC.state === "suspended") AC.resume();
   if (showSearch) {
-    // Handle search close button
     if (x >= CX - 80 && x <= CX + 80 && y >= 590 && y <= 635) {
       closeSearch();
       return;
     }
-    // Handle search result selection
     if (searchResults.length > 0) {
       for (let i = 0; i < searchResults.length; i++) {
         const ry = 290 + i * 55;
@@ -1155,7 +1214,21 @@ addEventListener("keydown", e => {
   }
 });
 
-/* test hook: fast-forward simulation */
+function checkCookieConsent() {
+  if (!localStorage.getItem('cookieConsent')) {
+    document.getElementById('cookieConsentBanner').style.display = 'flex';
+  }
+}
+function acceptCookies() {
+  localStorage.setItem('cookieConsent', 'accepted');
+  document.getElementById('cookieConsentBanner').style.display = 'none';
+}
+function declineCookies() {
+  localStorage.setItem('cookieConsent', 'declined');
+  document.getElementById('cookieConsentBanner').style.display = 'none';
+}
+window.addEventListener('load', checkCookieConsent);
+
 window.__ff = secs => { const n = Math.round(secs * 60); for (let i = 0; i < n && phase === "play"; i++) tick(1 / 60); return {alive: alive.length, elim: elimCount, t: roundT.toFixed(1), phase}; };
 window.__state = () => ({phase, round, alive: alive.length, elim: elimCount, done: done.length, winners: winners.map(w => w.ct.n), flagScale, boostT, boostCooldown, loaded, total: TOTAL});
 window.__emote = kind => pressEmotion(kind);
