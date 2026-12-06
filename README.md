@@ -4,16 +4,21 @@
 the gap is eliminated with an emoji reaction and a spoken line; the last flag standing wins the
 round. Six difficulty levels, turbo boost, infinite mode, and a flag-size slider.
 
-- `index.html` — the game, single file, no build step (loads flags from flagcdn.com)
-- `docs/` — the same game with every flag and font bundled, for static hosting
+- `index.html` — the web game (loads flags from flagcdn.com), with responsive AdSense display units
+- `docs/` — the static-hosting build with every flag and font bundled
 - `android/` — the Android wrapper that turns the game into a Play Store `.aab`
 - `play/play_store_icon_512.png` — 512×512 icon for the Play Console store listing
+
+The website uses Google AdSense (`ca-pub-3286584236618316`, slot `9982294506`). AMP ad tags
+are intentionally not used: these pages are standard HTML, not AMP documents. The Android app
+uses the native Google Mobile Ads SDK and its configured AdMob placements.
 
 ## Android
 
 The app is a `WebView` around `android/app/src/main/assets/index.html`. All 196 flags and the
-Montserrat variable font ship inside the bundle, so the manifest declares **no permissions at all**
-and the game is fully playable offline.
+Montserrat variable font ship inside the bundle, so the game itself remains playable offline.
+The app also uses Google Mobile Ads, Firebase Analytics, Play Games Services, Play Integrity, and
+Unity Ads, which require network access and should be reflected in the Play Console declarations.
 
 | | |
 |---|---|
@@ -54,8 +59,8 @@ cannot recover the app. Back both up outside this machine.
 
 | Artifact | Size | Use |
 |---|---|---|
-| `release/BoostFlagRush-v1.aab` | 616 KB | upload this to Play Console |
-| `release/BoostFlagRush-v1.apk` | 603 KB | sideload for testing only; universal, signed with the same upload key |
+| `release/BoostFlagRush-v4.3.aab` | generated on release | upload this to Play Console |
+| `release/BoostFlagRush-v4.3.apk` | generated on release | sideload for testing only |
 
 The 100 MB figure is Play's **legacy single-APK cap**, and it does not bind an app published as a bundle. Bundles
 get a far larger allowance (roughly 200 MB compressed for the base module, more via install-time feature
@@ -81,9 +86,8 @@ copy by `tools/port_to_android.js` — Google crawls the site, not the app binar
 
 1. `targetSdk` is already 36 (Android 16), above the Android 13 requirement. Upload `app-release.aab`
    to a new release in Play Console.
-2. In **App content → Advertising ID**, declare that the app **does not use** the advertising ID.
-   The app has no ads, advertising-ID permission, or advertising SDK; do not add `AD_ID` permission.
-3. Data safety: declare **no data collected** — the app has no network permission and no analytics.
+2. Complete **App content → Advertising ID** and **Data safety** based on the enabled AdMob,
+   Firebase, Play Games, and Unity SDK features and their current Google Play disclosures.
 4. Store listing: use `play/play_store_icon_512.png` as the app icon plus 2+ screenshots.
 5. Content rating questionnaire, then a testing track before production.
 

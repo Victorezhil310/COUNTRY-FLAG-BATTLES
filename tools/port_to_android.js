@@ -102,11 +102,16 @@ sub(
 
 if (html === before) throw new Error("nothing changed");
 
-// Search Console crawls the website, never the app binary, so the verification tags
-// would just be dead weight inside assets.
+// Search Console and AdSense run on the website. Android uses its native AdMob
+// placements instead of embedding website ads in the offline WebView asset.
 if (!forDocs) {
   html = html.replace(/\n<meta name="google-site-verification"[^>]*>/g, "");
   console.log("ok: stripped search-console verification metas");
+  html = html.replace(/<script\b(?=[^>]*src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js)[^>]*><\/script>\s*/gi, "");
+  html = html.replace(/<script\b(?=[^>]*custom-element="amp-(?:auto-ads|ad)")[^>]*><\/script>\s*/gi, "");
+  html = html.replace(/<amp-(?:auto-ads|ad)\b[^>]*>[\s\S]*?<\/amp-(?:auto-ads|ad)>\s*/g, "");
+  html = html.replace(/<div class="ad-slot-wrapper">[\s\S]*?<\/div>\s*/g, "");
+  console.log("ok: stripped website ad markup for native Android ads");
 }
 
 fs.writeFileSync(dst, html);

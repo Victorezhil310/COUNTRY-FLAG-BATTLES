@@ -4,13 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0518">
-<meta name="description" content="BOOST FLAG RUSH v4.2 — The ultimate 196 country flag physics arena survival battle game. Play offline or online with real-time commentary, custom flags, and dynamic ad integration.">
+<meta name="description" content="BOOST FLAG RUSH v4.3 — The ultimate 196 country flag physics arena survival battle game. Play offline or online with real-time commentary and custom flags.">
 <meta name="keywords" content="boost flag rush, flag rush game, country flag arena, country flags 07, flag battle royale, geography game">
 <link rel="canonical" href="https://countryflagbattles.vercel.app/index.html">
 <meta name="google-adsense-account" content="ca-pub-3286584236618316">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3286584236618316" crossorigin="anonymous"></script>
-<script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
-<title>BOOST FLAG RUSH v4.2 — Country Flag Arena Game</title>
+<title>BOOST FLAG RUSH v4.3 — Country Flag Arena Game</title>
 <style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/montserrat-var.woff2") format("woff2")}</style>
 <link href="site.css" rel="stylesheet">
 <style>
@@ -21,6 +19,7 @@
   #countrySearch{position:fixed;z-index:1000;display:none;padding:0 14px;border:2px solid #c08cff;border-radius:10px;background:#111;color:#fff;font:700 18px Montserrat,Arial,sans-serif;outline:none;touch-action:auto;user-select:text;-webkit-user-select:text}
   #countrySearch:focus{box-shadow:0 0 14px #c08cff}
   .ad-slot-wrapper{width:100%;max-width:720px;margin:4px auto;padding:0 6px;text-align:center}
+  .ad-slot-wrapper .ad-label{display:block;margin-bottom:4px;color:#a99cc9;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 
   /* Intro / Splash Modal Overlay */
   #introModal {
@@ -175,11 +174,9 @@
 </style>
 </head>
 <body>
-<amp-auto-ads type="adsense" data-ad-client="ca-pub-3286584236618316"></amp-auto-ads>
-
 <!-- Intro Splash Overlay -->
 <div id="introModal">
-  <div class="intro-badge">Version 4.2 PRO</div>
+  <div class="intro-badge">Version 4.3 PRO</div>
   <h1 class="intro-logo-title">BOOST FLAG RUSH</h1>
   <div class="intro-sub-title">COUNTRY FLAGS 07 ARENA</div>
 
@@ -232,56 +229,13 @@
 
 <div class="game-wrapper">
   <!-- Top Real Banner Ad Unit -->
-  <div class="ad-slot-wrapper">
-    <div class="real-ad-banner" id="topAdBanner">
-      <div class="ad-left-content">
-        <span class="ad-badge-tag">Ad</span>
-        <div class="ad-icon-img" id="topAdIcon">🎮</div>
-        <div class="ad-text-info">
-          <span class="ad-title-text" id="topAdTitle">World War Strategy - Play Free Online!</span>
-          <span class="ad-desc-text" id="topAdDesc">Lead your empire to glory in epic 3D multiplayer arena battles.</span>
-        </div>
-      </div>
-      <a href="https://google.com" target="_blank" rel="noopener" class="ad-cta-button" id="topAdCta">PLAY NOW</a>
-      <span class="ad-info-close" title="Ad choices">ⓘ</span>
-    </div>
-    <ins class="adsbygoogle"
-         style="display:block; width:100%; max-height:90px;"
-         data-ad-client="ca-pub-3286584236618316"
-         data-ad-slot="1234567890"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-
   <div class="canvas-container">
     <canvas id="c"></canvas>
     <input id="countrySearch" type="search" autocomplete="off" autocapitalize="words" aria-label="Search for a country to add">
   </div>
 
   <!-- Bottom Real Banner Ad Unit -->
-  <div class="ad-slot-wrapper">
-    <div class="real-ad-banner" id="bottomAdBanner">
-      <div class="ad-left-content">
-        <span class="ad-badge-tag">Ad</span>
-        <div class="ad-icon-img" id="bottomAdIcon">⚡</div>
-        <div class="ad-text-info">
-          <span class="ad-title-text" id="bottomAdTitle">Speed Booster Pro 2026</span>
-          <span class="ad-desc-text" id="bottomAdDesc">Optimize mobile performance & clear cache in 1 tap!</span>
-        </div>
-      </div>
-      <a href="https://google.com" target="_blank" rel="noopener" class="ad-cta-button" id="bottomAdCta">INSTALL</a>
-      <span class="ad-info-close" title="Ad choices">ⓘ</span>
-    </div>
-    <ins class="adsbygoogle"
-         style="display:block; width:100%; max-height:90px;"
-         data-ad-client="ca-pub-3286584236618316"
-         data-ad-slot="0987654321"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
-</div>
 
 <script>
 "use strict";
@@ -327,36 +281,6 @@ function toggleInfinite() {
   infiniteMode = !infiniteMode;
   infiniteRound = 0;
 }
-
-/* ======================= REAL AD ROTATOR ======================= */
-const AD_CAMPAIGNS = [
-  {icon:"🎮", title:"World War Strategy 3D - Free Game", desc:"Command armies & conquer territories in real-time online PvP!", cta:"PLAY NOW", link:"https://google.com"},
-  {icon:"⚡", title:"Phone Booster & Junk Cleaner", desc:"Clean memory & boost gaming FPS in 1 tap. Free Download!", cta:"INSTALL", link:"https://google.com"},
-  {icon:"✈️", title:"Flight & Hotel Deals 2026", desc:"Save up to 50% on luxury vacation packages worldwide.", cta:"BOOK NOW", link:"https://google.com"},
-  {icon:"🏆", title:"Fantasy Sports League Live", desc:"Draft your championship dream team & win daily rewards!", cta:"JOIN FREE", link:"https://google.com"},
-  {icon:"🎓", title:"Master Geography & World Flags", desc:"Interactive quizzes & memory courses for all ages.", cta:"LEARN MORE", link:"https://google.com"},
-  {icon:"🛡️", title:"CyberSecurity VPN Pro", desc:"Secure your privacy & unblock global content safely.", cta:"GET 70% OFF", link:"https://google.com"}
-];
-
-let topAdIdx = 0, bottomAdIdx = 1;
-function rotateAds() {
-  topAdIdx = (topAdIdx + 1) % AD_CAMPAIGNS.length;
-  bottomAdIdx = (bottomAdIdx + 1) % AD_CAMPAIGNS.length;
-  if (bottomAdIdx === topAdIdx) bottomAdIdx = (bottomAdIdx + 1) % AD_CAMPAIGNS.length;
-
-  const topAd = AD_CAMPAIGNS[topAdIdx];
-  document.getElementById("topAdIcon").textContent = topAd.icon;
-  document.getElementById("topAdTitle").textContent = topAd.title;
-  document.getElementById("topAdDesc").textContent = topAd.desc;
-  document.getElementById("topAdCta").textContent = topAd.cta;
-
-  const btmAd = AD_CAMPAIGNS[bottomAdIdx];
-  document.getElementById("bottomAdIcon").textContent = btmAd.icon;
-  document.getElementById("bottomAdTitle").textContent = btmAd.title;
-  document.getElementById("bottomAdDesc").textContent = btmAd.desc;
-  document.getElementById("bottomAdCta").textContent = btmAd.cta;
-}
-setInterval(rotateAds, 12000);
 
 /* ======================= CONFIG ======================= */
 const W = 720, H = 1280;                 // logical 9:16 canvas
