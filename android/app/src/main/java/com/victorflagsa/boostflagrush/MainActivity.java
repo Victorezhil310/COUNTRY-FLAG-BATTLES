@@ -59,11 +59,11 @@ public class MainActivity extends Activity {
             loadAppOpenAd();
         });
 
-        // Initialize Unity Ads (Demo/Test Mode = true)
+        // Initialize Unity Ads (Live Production Mode = false)
         UnityAds.initialize(
                 getApplicationContext(),
                 getString(R.string.unity_game_id),
-                true,
+                false,
                 new IUnityAdsInitializationListener() {
                     @Override
                     public void onInitializationComplete() {}

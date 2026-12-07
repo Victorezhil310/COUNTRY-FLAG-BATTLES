@@ -1,3 +1,16 @@
+# ==============================================================================
+# GitHub Push Policy for Boost Flag Rush (COUNTRY-FLAG-BATTLES)
+#
+# PUSHED TO GITHUB (Tracked source, static site, Android project & v4.4.0 release):
+#   - index.html, site.css, *.html, vercel.json, README.md, ADSENSE_SETUP_GUIDE.md
+#   - docs/ (GitHub Pages & Vercel output)
+#   - android/app/src/, build.gradle.kts, gradle.properties, settings.gradle.kts
+#   - tools/port_to_android.js, tools/gen_sitemap.js, tools/make_icon.ps1
+#   - release/BoostFlagRush-v4.4.0.aab, release/BoostFlagRush-v4.4.0.apk
+#
+# UNPUSHED (LOCAL ONLY — ignored below, NEVER pushed to GitHub):
+# ==============================================================================
+
 # --- Play Store signing material & Secrets: NEVER commit ---
 android/keystore/
 android/keystore.properties
@@ -13,14 +26,16 @@ android/keystore.properties
 service-account*.json
 firebase-admin*.json
 
-# --- Separate nested repos / assets ---
+# --- Separate nested repos / local raw assets ---
 FLAGS/
 
-# --- machine-specific / build outputs ---
+# --- Machine-specific Android SDK & Gradle build outputs ---
 android/local.properties
 android/.gradle/
 android/build/
 android/app/build/
+
+# --- Local SDK / Gradle / Bundletool installers & scratch files ---
 tools/gradledist/
 tools/cmdtools/
 tools/*.zip
@@ -31,17 +46,26 @@ tools/*.json
 tools/*.css
 tools/*.xml
 tools/*.png
-*.log
-
-# --- IDE ---
-.idea/
-*.iml
-
-# extracted bundletool scratch output
 /tools/apk*/
 /tools/*.apks
 /tools/*.html
 /tools/rlog/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
 
-# old iframe wrapper
+# --- IDE files ---
+.idea/
+*.iml
+
+# --- Old superseded release binaries (only current v4.4.0 stays tracked) ---
+release/*-v1.*
+release/*-v4.0.*
+release/*-v4.1.*
+release/*-v4.2.*
+release/*-v4.3.*
+
+# --- Legacy iframe wrapper ---
 /boosthtml.html

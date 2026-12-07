@@ -1,8 +1,11 @@
-# Boost Flag Rush — Country Flag Arena
+# Boost Flag Rush (v4.4.0) — 2-in-1 Country Flag Arena & Flag Puzzle
 
 196 country flags bounce inside a neon ring with one moving gap. Every flag that escapes through
 the gap is eliminated with an emoji reaction and a spoken line; the last flag standing wins the
 round. Six difficulty levels, turbo boost, infinite mode, and a flag-size slider.
+
+Use the top **2-IN-1 NEXT ⇄** switcher button anytime to switch back and forth between
+**Boost Flag Rush Arena** and the **Country Flag Tile Swap & Sliding Puzzle** (3×3, 4×4, and 5×5 grids).
 
 - `index.html` — the web game (loads flags from flagcdn.com), with responsive AdSense display units
 - `docs/` — the static-hosting build with every flag and font bundled
@@ -59,8 +62,8 @@ cannot recover the app. Back both up outside this machine.
 
 | Artifact | Size | Use |
 |---|---|---|
-| `release/BoostFlagRush-v4.3.aab` | generated on release | upload this to Play Console |
-| `release/BoostFlagRush-v4.3.apk` | generated on release | sideload for testing only |
+| `release/BoostFlagRush-v4.4.0.aab` | generated on release | upload this to Play Console |
+| `release/BoostFlagRush-v4.4.0.apk` | generated on release | sideload for testing only |
 
 The 100 MB figure is Play's **legacy single-APK cap**, and it does not bind an app published as a bundle. Bundles
 get a far larger allowance (roughly 200 MB compressed for the base module, more via install-time feature

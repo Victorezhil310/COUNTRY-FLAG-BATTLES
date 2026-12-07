@@ -1,6 +1,6 @@
-# Google AdSense setup (v4.3)
+# Google AdSense setup (v4.4.0)
 
-**Project:** BOOST FLAG RUSH v4.3 — Country Flag Arena Game
+**Project:** BOOST FLAG RUSH v4.4.0 — Country Flag Arena Game
 **Developer:** Victor Ezhil  
 **AdSense Publisher ID:** `ca-pub-3286584236618316`  
 **Site Domain:** `https://countryflagbattles.vercel.app`
@@ -48,4 +48,4 @@ Ensure `ads.txt` is accessible at the root of your domain:
 `app-ads.txt` is separate and is used by the Android advertising setup.
 
 ---
-*Boost Flag Rush v4.3 · Developed by Victor Ezhil*
+*Boost Flag Rush v4.4.0 · Developed by Victor Ezhil*

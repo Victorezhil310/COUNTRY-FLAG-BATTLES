@@ -4,25 +4,319 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0518">
-<meta name="description" content="BOOST FLAG RUSH v4.4.0 — The ultimate 196 country flag physics arena survival battle game. Play offline or online with real-time commentary and custom flags.">
-<meta name="keywords" content="boost flag rush, flag rush game, country flag arena, country flags 07, flag battle royale, geography game">
+<meta name="description" content="BOOST FLAG RUSH v4.4.0 — 2-in-1 Country Flag Arena & Flag Puzzle Game! Battle 196 country flags in the neon arena or tap to solve flag tile puzzles.">
+<meta name="keywords" content="boost flag rush, flag rush game, flag puzzle game, country flag arena, country flags 07, flag battle royale, geography puzzle">
 <link rel="canonical" href="https://countryflagbattles.vercel.app/index.html">
 <meta name="google-site-verification" content="jB7KWi0KVbmD2NFHngwnXnvdq8IM2apWhEtgccd8cq8">
 <meta name="google-site-verification" content="-nL85juUcE0o48CM-D_4I4YDGWaBoP1PN6BFCYSphl0">
 <meta name="google-adsense-account" content="ca-pub-3286584236618316">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3286584236618316" crossorigin="anonymous"></script>
-<title>BOOST FLAG RUSH v4.4.0 — Country Flag Arena Game</title>
+<title>BOOST FLAG RUSH v4.4.0 — 2-in-1 Flag Arena &amp; Puzzle</title>
 <style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/montserrat-var.woff2") format("woff2")}</style>
 <link href="site.css" rel="stylesheet">
 <style>
-  html,body{margin:0;width:100%;height:100%;background:#0b0518;color:#fff;overflow-x:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-  .game-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:100vh;padding:4px 0 10px}
-  .canvas-container{position:relative;display:flex;align-items:center;justify-content:center;margin:2px auto}
+  html,body{margin:0;width:100%;height:100%;background:#0b0518;color:#fff;font-family:Montserrat,system-ui,Arial,sans-serif;overflow-x:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .game-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-height:100dvh;padding:0 0 12px}
+  .canvas-container{position:relative;display:flex;align-items:center;justify-content:center;margin:4px auto}
   canvas{display:block;cursor:pointer;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.6)}
   #countrySearch{position:fixed;z-index:1000;display:none;padding:0 14px;border:2px solid #c08cff;border-radius:10px;background:#111;color:#fff;font:700 18px Montserrat,Arial,sans-serif;outline:none;touch-action:auto;user-select:text;-webkit-user-select:text}
   #countrySearch:focus{box-shadow:0 0 14px #c08cff}
   .ad-slot-wrapper{width:100%;max-width:720px;margin:4px auto;padding:0 6px;text-align:center}
   .ad-slot-wrapper .ad-label{display:block;margin-bottom:4px;color:#a99cc9;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  [hidden]{display:none !important}
+  :where(button,a,input):focus-visible{outline:3px solid #ffe25f;outline-offset:2px}
+
+  /* 2-in-1 Top Game Switcher Bar */
+  .top-switcher{
+    position:sticky;
+    top:0;
+    z-index:1200;
+    width:100%;
+    max-width:720px;
+    margin:4px auto 2px;
+    padding:7px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    gap:10px;
+    background:rgba(22,10,44,0.94);
+    border:1.5px solid #c08cff;
+    border-radius:14px;
+    box-shadow:0 6px 22px rgba(0,0,0,0.55);
+    backdrop-filter:blur(8px);
+    box-sizing:border-box;
+  }
+  .switcher-info{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+  .badge-2in1{
+    background:linear-gradient(135deg,#c08cff,#7c3aed);
+    color:#0b0518;
+    font:900 11px Montserrat,Arial,sans-serif;
+    padding:4px 8px;
+    border-radius:999px;
+    letter-spacing:0.06em;
+    flex-shrink:0;
+  }
+  .active-mode-label{
+    font:800 13px Montserrat,Arial,sans-serif;
+    color:#f2ecff;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .top-actions{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-shrink:0;
+  }
+  .top-icon-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:38px;
+    min-height:38px;
+    padding:0 8px;
+    border:1.5px solid #4c2d80;
+    border-radius:999px;
+    background:#241046;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .next-game-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:8px 14px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg,#ffe25f,#ffaa5c);
+    color:#110524;
+    font:900 13px Montserrat,Arial,sans-serif;
+    letter-spacing:0.04em;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(255,226,95,0.35);
+    flex-shrink:0;
+    transition:transform 0.15s ease;
+  }
+  .next-game-btn:active{transform:scale(0.96)}
+
+  /* Game 2: Country Flag Puzzle View */
+  #puzzleSection{
+    width:min(96vw,540px);
+    margin:6px auto;
+    padding:14px;
+    background:linear-gradient(180deg,#1a0845 0%,#12052c 100%);
+    border:2px solid #c08cff;
+    border-radius:18px;
+    box-shadow:0 10px 36px rgba(0,0,0,0.65);
+    box-sizing:border-box;
+    font-family:Montserrat,Arial,sans-serif;
+  }
+  .puzzle-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    margin-bottom:10px;
+  }
+  .puzzle-stat{
+    background:rgba(11,5,24,0.72);
+    border:1px solid #3a2160;
+    border-radius:10px;
+    padding:6px 4px;
+    text-align:center;
+  }
+  .puzzle-stat-lbl{
+    display:block;
+    font-size:10px;
+    font-weight:800;
+    color:#a99cc9;
+    letter-spacing:0.06em;
+  }
+  .puzzle-stat-val{
+    display:block;
+    font-size:15px;
+    font-weight:900;
+    color:#ffe25f;
+  }
+  .puzzle-target-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 10px;
+    background:rgba(11,5,24,0.65);
+    border:1px solid #3a2160;
+    border-radius:12px;
+    margin-bottom:10px;
+  }
+  #puzzlePreview{
+    width:84px;
+    height:56px;
+    border-radius:6px;
+    border:1.5px solid #c08cff;
+    background:#0b0518;
+    flex-shrink:0;
+  }
+  #puzzlePreview.is-hidden-peek{
+    filter:blur(9px) brightness(0.45);
+  }
+  .puzzle-target-meta{
+    min-width:0;
+    flex:1;
+  }
+  .puzzle-country-name{
+    margin:0;
+    padding-bottom:0;
+    border-bottom:none;
+    font-size:16px;
+    font-weight:900;
+    color:#fff;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .puzzle-hint-text{
+    margin:3px 0 0;
+    font-size:11px;
+    font-weight:600;
+    color:#c08cff;
+  }
+  .puzzle-board{
+    display:grid;
+    gap:4px;
+    width:100%;
+    aspect-ratio:3 / 2;
+    max-height:43dvh;
+    margin:0 auto 10px;
+    padding:6px;
+    background:#0b0518;
+    border:2px solid #3a2160;
+    border-radius:12px;
+    box-sizing:border-box;
+    touch-action:manipulation;
+  }
+  .puzzle-tile{
+    position:relative;
+    padding:0;
+    margin:0;
+    border:2px solid rgba(192,140,255,0.45);
+    border-radius:6px;
+    background:#160a2c;
+    overflow:hidden;
+    cursor:pointer;
+    min-width:24px;
+    min-height:24px;
+    transition:transform 0.12s ease,border-color 0.12s ease,box-shadow 0.12s ease;
+  }
+  .puzzle-tile canvas{
+    width:100%;
+    height:100%;
+    display:block;
+    border-radius:0;
+    box-shadow:none;
+    pointer-events:none;
+  }
+  .puzzle-tile.is-blank{
+    background:rgba(192,140,255,0.08);
+    border:2px dashed rgba(192,140,255,0.35);
+    cursor:default;
+  }
+  .puzzle-tile.is-movable{
+    border-color:#ffe25f;
+  }
+  .puzzle-tile.is-selected{
+    border-color:#ffe25f;
+    box-shadow:0 0 12px rgba(255,226,95,0.85);
+    transform:scale(0.95);
+    z-index:2;
+  }
+  .puzzle-tile.is-correct{
+    box-shadow:inset 0 0 0 1.5px rgba(46,213,115,0.75);
+  }
+  .puzzle-tile-num{
+    position:absolute;
+    top:3px;
+    left:4px;
+    background:rgba(11,5,24,0.78);
+    color:#ffe25f;
+    font-size:10px;
+    font-weight:900;
+    line-height:1;
+    padding:2px 4px;
+    border-radius:4px;
+    pointer-events:none;
+  }
+  .puzzle-win-banner{
+    text-align:center;
+    padding:10px 12px;
+    margin-bottom:10px;
+    background:linear-gradient(135deg,rgba(46,213,115,0.22),rgba(255,226,95,0.18));
+    border:1.5px solid #2ed573;
+    border-radius:12px;
+  }
+  .puzzle-win-title{
+    margin:0 0 6px;
+    font-size:15px;
+    font-weight:900;
+    color:#ffe25f;
+  }
+  .puzzle-controls{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:7px;
+  }
+  .puzzle-ctrl-btn{
+    min-height:40px;
+    padding:8px 6px;
+    border-radius:10px;
+    border:1px solid #4c2d80;
+    background:#241046;
+    color:#fff;
+    font:800 12px Montserrat,Arial,sans-serif;
+    cursor:pointer;
+  }
+  .puzzle-ctrl-btn.primary{
+    background:linear-gradient(135deg,#2ed573,#10ac84);
+    border-color:#2ed573;
+    color:#071710;
+    font-weight:900;
+  }
+  .puzzle-ctrl-btn.accent{
+    background:linear-gradient(135deg,#ffe25f,#ffaa5c);
+    border-color:#ffe25f;
+    color:#110524;
+    font-weight:900;
+  }
+  .intro-actions{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:100%;
+    max-width:320px;
+    align-items:center;
+  }
+  .intro-puzzle-btn{
+    background:linear-gradient(135deg,#c08cff,#7c3aed);
+    color:#fff;
+    font-size:17px;
+    font-weight:900;
+    padding:13px 32px;
+    border-radius:40px;
+    border:2px solid #ffe25f;
+    cursor:pointer;
+    width:100%;
+    box-shadow:0 6px 20px rgba(124,58,237,0.45);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .intro-start-btn,.next-game-btn,.puzzle-tile{animation:none !important;transition:none !important}
+  }
 
   /* Intro / Splash Modal Overlay */
   #introModal {
@@ -179,18 +473,22 @@
 <body>
 <!-- Intro Splash Overlay -->
 <div id="introModal">
-  <div class="intro-badge">Version 4.4.0 PRO</div>
+  <div class="intro-badge">Version 4.4.0 · 2-IN-1 PRO</div>
   <h1 class="intro-logo-title">BOOST FLAG RUSH</h1>
-  <div class="intro-sub-title">COUNTRY FLAGS 07 ARENA</div>
+  <div class="intro-sub-title">COUNTRY FLAGS 07 · ARENA &amp; PUZZLE</div>
 
   <div class="intro-features">
     <p><span>🎯</span> 196 Sovereign Flags Physics Battle</p>
-    <p><span>⚡</span> Dynamic Moving Gap & Turbo Boost</p>
-    <p><span>🗣️</span> Live Voice Commentary & Reactions</p>
-    <p><span>🏆</span> 6 Difficulty Levels & Infinite Mode</p>
+    <p><span>🧩</span> 2-in-1 Flag Tile Swap &amp; Sliding Puzzle</p>
+    <p><span>⚡</span> Dynamic Moving Gap &amp; Turbo Boost</p>
+    <p><span>🗣️</span> Live Voice Commentary &amp; Reactions</p>
+    <p><span>🏆</span> 6 Difficulty Levels &amp; Infinite Mode</p>
   </div>
 
-  <button class="intro-start-btn" onclick="startAppGame()">START ARENA 🎮</button>
+  <div class="intro-actions">
+    <button type="button" class="intro-start-btn" id="introArenaBtn" onclick="startAppGame()">START ARENA 🎮</button>
+    <button type="button" class="intro-puzzle-btn" id="introPuzzleBtn">FLAG PUZZLE 🧩</button>
+  </div>
 </div>
 
 <!-- Settings Modal -->
@@ -231,6 +529,20 @@
 </div>
 
 <div class="game-wrapper">
+  <!-- Top 2-in-1 Game Switcher Bar -->
+  <header class="top-switcher" id="topSwitcher">
+    <div class="switcher-info">
+      <span class="badge-2in1">2-IN-1</span>
+      <span class="active-mode-label" id="activeModeLabel">1/2 ARENA</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="top-icon-btn" id="topSettingsBtn" aria-label="Open game settings">⚙️</button>
+      <button type="button" class="next-game-btn" id="nextGameBtn" aria-label="Switch to Flag Puzzle game">
+        <span id="nextGameBtnText">NEXT: PUZZLE ⇄</span>
+      </button>
+    </div>
+  </header>
+
   <!-- Top Real Banner Ad Unit -->
   <div class="ad-slot-wrapper">
     <span class="ad-label">Advertisement</span>
@@ -243,10 +555,56 @@
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
-  <div class="canvas-container">
+  <div class="canvas-container" id="arenaSection">
     <canvas id="c"></canvas>
     <input id="countrySearch" type="search" autocomplete="off" autocapitalize="words" aria-label="Search for a country to add">
   </div>
+
+  <!-- Game 2: Country Flag Tile Swap & Sliding Puzzle -->
+  <section id="puzzleSection" aria-label="Country Flag Puzzle Game" hidden>
+    <div class="puzzle-stats">
+      <div class="puzzle-stat">
+        <span class="puzzle-stat-lbl">SCORE</span>
+        <span class="puzzle-stat-val" id="puzScore">0</span>
+      </div>
+      <div class="puzzle-stat">
+        <span class="puzzle-stat-lbl">SOLVED</span>
+        <span class="puzzle-stat-val" id="puzSolved">0</span>
+      </div>
+      <div class="puzzle-stat">
+        <span class="puzzle-stat-lbl">MOVES</span>
+        <span class="puzzle-stat-val" id="puzMoves">0</span>
+      </div>
+      <div class="puzzle-stat">
+        <span class="puzzle-stat-lbl">TIME</span>
+        <span class="puzzle-stat-val" id="puzTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="puzzle-target-card">
+      <canvas id="puzzlePreview" width="160" height="106" aria-label="Target flag preview"></canvas>
+      <div class="puzzle-target-meta">
+        <h2 class="puzzle-country-name" id="puzCountry">LOADING...</h2>
+        <p class="puzzle-hint-text" id="puzStatus" aria-live="polite">Tap tiles next to the gap to assemble the flag</p>
+      </div>
+    </div>
+
+    <div class="puzzle-win-banner" id="puzWinBanner" hidden>
+      <p class="puzzle-win-title" id="puzWinTitle">🏆 FLAG SOLVED!</p>
+      <button type="button" class="puzzle-ctrl-btn accent" id="puzWinNextBtn">NEXT FLAG PUZZLE ▸</button>
+    </div>
+
+    <div class="puzzle-board" id="puzzleBoard" role="grid" aria-label="Flag puzzle tiles"></div>
+
+    <div class="puzzle-controls">
+      <button type="button" class="puzzle-ctrl-btn primary" id="puzNextFlagBtn">NEXT FLAG ▸</button>
+      <button type="button" class="puzzle-ctrl-btn" id="puzModeBtn">MODE: SLIDE</button>
+      <button type="button" class="puzzle-ctrl-btn" id="puzSizeBtn">GRID: 3×3</button>
+      <button type="button" class="puzzle-ctrl-btn" id="puzShuffleBtn">SHUFFLE</button>
+      <button type="button" class="puzzle-ctrl-btn" id="puzNumsBtn">NUMS: ON</button>
+      <button type="button" class="puzzle-ctrl-btn" id="puzPeekBtn">PEEK: ON</button>
+    </div>
+  </section>
 
   <!-- Bottom Real Banner Ad Unit -->
   <div class="ad-slot-wrapper">
@@ -349,8 +707,11 @@ const countrySearch = document.getElementById("countrySearch");
 let S = 1, DPR = 1;
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const topH = (document.getElementById("topSwitcher")?.offsetHeight || 54) + 12;
+  const adCount = document.querySelectorAll(".ad-slot-wrapper").length;
+  const adReserve = adCount ? 185 : 64;
   const maxW = Math.min(window.innerWidth - 12, 720);
-  const maxH = Math.min(window.innerHeight - 150, 1280);
+  const maxH = Math.max(320, Math.min(window.innerHeight - topH - adReserve, 1280));
   S = Math.min(maxW / W, maxH / H);
   cv.style.width = (W * S) + "px"; cv.style.height = (H * S) + "px";
   cv.width = Math.round(W * S * DPR); cv.height = Math.round(H * S * DPR);
@@ -409,7 +770,12 @@ let loaded = 0;
 COUNTRIES.forEach(ct => {
   ct.tex = fallbackTex(ct);
   const img = new Image();
-  img.onload = () => { ct.tex = makeTex(img); loaded++; };
+  img.onload = () => {
+    ct.rawImg = img;
+    ct.tex = makeTex(img);
+    loaded++;
+    if (typeof onPuzzleFlagReady === "function") onPuzzleFlagReady(ct);
+  };
   img.onerror = () => { loaded++; };
   img.src = `flags/${ct.c}.png`;
 });
@@ -910,6 +1276,7 @@ function declareWinner() {
   for (let i = 0; i < 180; i++) confetti.push({x: CX + (Math.random() - 0.5) * 200, y: CY - 100, vx: (Math.random() - 0.5) * 900, vy: -300 - Math.random() * 700,
     rot: Math.random() * 6, vr: (Math.random() - 0.5) * 14, c: cols[i % cols.length], w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, t: 0});
   const tok = ++roundToken, name = winner.ct.n;
+  try { if (window.PlayGamesBridge) window.PlayGamesBridge.submitScore(score); } catch (e) {}
   setTimeout(() => {
     if (tok !== roundToken) return;
     say(`Round ${round} winner: ${name}!`, () => {
@@ -1425,10 +1792,347 @@ addEventListener("keydown", e => {
     speak(infiniteMode ? "Infinite mode activated! Endless rounds with increasing difficulty!" : "Infinite mode deactivated!");
   }
   if (e.key === "s" || e.key === "S") openSettingsModal();
+  if (e.key === "n" || e.key === "N") switchGameMode();
+  if (activeGame === "puzzle" && PUZ.mode === "slide" && !PUZ.won) {
+    const sz = PUZ.size, br = Math.floor(PUZ.blank / sz), bc = PUZ.blank % sz;
+    let tap = -1;
+    if (e.key === "ArrowUp" && br < sz - 1) tap = PUZ.blank + sz;
+    else if (e.key === "ArrowDown" && br > 0) tap = PUZ.blank - sz;
+    else if (e.key === "ArrowLeft" && bc < sz - 1) tap = PUZ.blank + 1;
+    else if (e.key === "ArrowRight" && bc > 0) tap = PUZ.blank - 1;
+    if (tap >= 0) { e.preventDefault(); handlePuzzleTileTap(tap); }
+  }
+});
+
+/* ======================= 2-IN-1 SWITCHER & FLAG PUZZLE ======================= */
+let activeGame = "arena";
+const arenaSectionEl = document.getElementById("arenaSection");
+const puzzleSectionEl = document.getElementById("puzzleSection");
+const nextGameBtn = document.getElementById("nextGameBtn");
+const nextGameBtnText = document.getElementById("nextGameBtnText");
+const activeModeLabel = document.getElementById("activeModeLabel");
+const introPuzzleBtn = document.getElementById("introPuzzleBtn");
+
+const PUZ = {
+  size: 3,
+  mode: "slide",
+  tiles: [],
+  blank: 8,
+  selected: -1,
+  moves: 0,
+  solvedCount: 0,
+  score: 0,
+  elapsed: 0,
+  won: false,
+  showNums: true,
+  peekOn: true,
+  ct: COUNTRIES[0],
+  timerId: null
+};
+
+try {
+  const savedPuz = JSON.parse(localStorage.getItem("bfr_puzzle_stats") || "null");
+  if (savedPuz && typeof savedPuz.score === "number") PUZ.score = savedPuz.score;
+  if (savedPuz && typeof savedPuz.solvedCount === "number") PUZ.solvedCount = savedPuz.solvedCount;
+} catch (e) {}
+
+function savePuzzleStats() {
+  try { localStorage.setItem("bfr_puzzle_stats", JSON.stringify({score: PUZ.score, solvedCount: PUZ.solvedCount})); } catch (e) {}
+}
+
+function getPuzzleSource(ct) {
+  if (ct && ct.rawImg && ct.rawImg.complete && ct.rawImg.naturalWidth > 0) return {el: ct.rawImg, w: ct.rawImg.naturalWidth, h: ct.rawImg.naturalHeight};
+  if (ct && ct.tex && ct.tex.cv) return {el: ct.tex.cv, w: ct.tex.cv.width, h: ct.tex.cv.height};
+  return null;
+}
+
+function onPuzzleFlagReady(ct) {
+  if (activeGame === "puzzle" && PUZ.ct === ct) renderPuzzleBoard();
+}
+
+function formatPuzTime(secs) {
+  const m = Math.floor(secs / 60), s = secs % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function updatePuzzleHUD() {
+  document.getElementById("puzScore").textContent = String(PUZ.score);
+  document.getElementById("puzSolved").textContent = String(PUZ.solvedCount);
+  document.getElementById("puzMoves").textContent = String(PUZ.moves);
+  document.getElementById("puzTime").textContent = formatPuzTime(PUZ.elapsed);
+  document.getElementById("puzModeBtn").textContent = PUZ.mode === "slide" ? "MODE: SLIDE" : "MODE: SWAP";
+  document.getElementById("puzSizeBtn").textContent = `GRID: ${PUZ.size}×${PUZ.size}`;
+  document.getElementById("puzNumsBtn").textContent = PUZ.showNums ? "NUMS: ON" : "NUMS: OFF";
+  document.getElementById("puzPeekBtn").textContent = PUZ.peekOn ? "PEEK: ON" : "PEEK: OFF";
+  document.getElementById("puzzlePreview").classList.toggle("is-hidden-peek", !PUZ.peekOn);
+}
+
+function drawPuzzlePreview() {
+  const pv = document.getElementById("puzzlePreview");
+  const c = pv.getContext("2d");
+  const src = getPuzzleSource(PUZ.ct);
+  c.clearRect(0, 0, pv.width, pv.height);
+  if (src) c.drawImage(src.el, 0, 0, src.w, src.h, 0, 0, pv.width, pv.height);
+}
+
+function isPuzzleSolved() {
+  const n = PUZ.size * PUZ.size;
+  for (let i = 0; i < n; i++) {
+    if (PUZ.tiles[i] !== i) return false;
+  }
+  return true;
+}
+
+function shufflePuzzleTiles() {
+  const n = PUZ.size * PUZ.size;
+  PUZ.tiles = Array.from({length: n}, (_, i) => i);
+  PUZ.blank = n - 1;
+  PUZ.selected = -1;
+  PUZ.moves = 0;
+  PUZ.elapsed = 0;
+  PUZ.won = false;
+  document.getElementById("puzWinBanner").hidden = true;
+
+  if (PUZ.mode === "slide") {
+    let prev = -1;
+    const steps = PUZ.size === 3 ? 65 : PUZ.size === 4 ? 120 : 180;
+    for (let s = 0; s < steps; s++) {
+      const r = Math.floor(PUZ.blank / PUZ.size), col = PUZ.blank % PUZ.size;
+      const neighbors = [];
+      if (r > 0) neighbors.push(PUZ.blank - PUZ.size);
+      if (r < PUZ.size - 1) neighbors.push(PUZ.blank + PUZ.size);
+      if (col > 0) neighbors.push(PUZ.blank - 1);
+      if (col < PUZ.size - 1) neighbors.push(PUZ.blank + 1);
+      const filtered = neighbors.filter(idx => idx !== prev);
+      const pick = filtered[Math.floor(Math.random() * filtered.length)];
+      [PUZ.tiles[PUZ.blank], PUZ.tiles[pick]] = [PUZ.tiles[pick], PUZ.tiles[PUZ.blank]];
+      prev = PUZ.blank;
+      PUZ.blank = pick;
+    }
+    if (isPuzzleSolved()) {
+      const swapIdx = PUZ.blank === 0 ? 1 : 0;
+      [PUZ.tiles[PUZ.blank], PUZ.tiles[swapIdx]] = [PUZ.tiles[swapIdx], PUZ.tiles[PUZ.blank]];
+      PUZ.blank = swapIdx;
+    }
+  } else {
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [PUZ.tiles[i], PUZ.tiles[j]] = [PUZ.tiles[j], PUZ.tiles[i]];
+    }
+    if (isPuzzleSolved() && n > 1) [PUZ.tiles[0], PUZ.tiles[1]] = [PUZ.tiles[1], PUZ.tiles[0]];
+  }
+  document.getElementById("puzStatus").textContent = PUZ.mode === "slide"
+    ? "Tap tiles next to the gap to assemble the flag"
+    : "Tap any 2 tiles to swap and restore the flag";
+  updatePuzzleHUD();
+  renderPuzzleBoard();
+}
+
+function loadNextFlagPuzzle(announce) {
+  let nextCt = COUNTRIES[Math.floor(Math.random() * COUNTRIES.length)];
+  if (COUNTRIES.length > 1 && nextCt === PUZ.ct) {
+    nextCt = COUNTRIES[(COUNTRIES.indexOf(PUZ.ct) + 1 + Math.floor(Math.random() * 7)) % COUNTRIES.length];
+  }
+  PUZ.ct = nextCt;
+  document.getElementById("puzCountry").textContent = `${nextCt.n.toUpperCase()} (${nextCt.c.toUpperCase()})`;
+  drawPuzzlePreview();
+  shufflePuzzleTiles();
+  if (announce) {
+    tone(620, 0.08, "triangle", 0.08, 860);
+    speak(`New puzzle: ${nextCt.n}!`);
+  }
+}
+
+function completePuzzleWin() {
+  PUZ.won = true;
+  PUZ.solvedCount++;
+  const bonus = Math.max(50, PUZ.size * 100 - PUZ.moves * 2);
+  PUZ.score += bonus;
+  savePuzzleStats();
+  updatePuzzleHUD();
+  renderPuzzleBoard();
+  document.getElementById("puzWinTitle").textContent = `🏆 ${PUZ.ct.n.toUpperCase()} SOLVED! +${bonus} PTS`;
+  document.getElementById("puzWinBanner").hidden = false;
+  document.getElementById("puzStatus").textContent = `Solved in ${PUZ.moves} moves (${formatPuzTime(PUZ.elapsed)})! Tap NEXT FLAG for another!`;
+  sFanfare();
+  speak(`Awesome! You solved the flag of ${PUZ.ct.n}!`);
+  try { if (window.PlayGamesBridge) window.PlayGamesBridge.submitScore(score + PUZ.score); } catch (e) {}
+}
+
+function handlePuzzleTileTap(idx) {
+  if (PUZ.won) return;
+  initAudio(); if (AC && AC.state === "suspended") AC.resume();
+  const sz = PUZ.size;
+
+  if (PUZ.mode === "slide") {
+    if (idx === PUZ.blank) return;
+    const r = Math.floor(idx / sz), c = idx % sz;
+    const br = Math.floor(PUZ.blank / sz), bc = PUZ.blank % sz;
+    if (r !== br && c !== bc) {
+      tone(180, 0.06, "sine", 0.05);
+      return;
+    }
+    const step = r === br ? (c < bc ? -1 : 1) : (r < br ? -sz : sz);
+    let cur = PUZ.blank;
+    while (cur !== idx) {
+      const nxt = cur + step;
+      [PUZ.tiles[cur], PUZ.tiles[nxt]] = [PUZ.tiles[nxt], PUZ.tiles[cur]];
+      cur = nxt;
+    }
+    PUZ.blank = idx;
+    PUZ.moves++;
+    tone(520 + (PUZ.moves % 5) * 60, 0.05, "triangle", 0.07);
+    if (isPuzzleSolved()) { completePuzzleWin(); return; }
+    updatePuzzleHUD();
+    renderPuzzleBoard();
+  } else {
+    if (PUZ.selected === -1) {
+      PUZ.selected = idx;
+      tone(580, 0.05, "sine", 0.06);
+      renderPuzzleBoard();
+      return;
+    }
+    if (PUZ.selected === idx) {
+      PUZ.selected = -1;
+      renderPuzzleBoard();
+      return;
+    }
+    [PUZ.tiles[PUZ.selected], PUZ.tiles[idx]] = [PUZ.tiles[idx], PUZ.tiles[PUZ.selected]];
+    PUZ.selected = -1;
+    PUZ.moves++;
+    tone(660, 0.06, "triangle", 0.07, 820);
+    if (isPuzzleSolved()) { completePuzzleWin(); return; }
+    updatePuzzleHUD();
+    renderPuzzleBoard();
+  }
+}
+
+function renderPuzzleBoard() {
+  drawPuzzlePreview();
+  const board = document.getElementById("puzzleBoard");
+  const sz = PUZ.size;
+  const blankPiece = sz * sz - 1;
+  const br = Math.floor(PUZ.blank / sz), bc = PUZ.blank % sz;
+  const src = getPuzzleSource(PUZ.ct);
+  board.style.gridTemplateColumns = `repeat(${sz}, 1fr)`;
+  board.innerHTML = "";
+
+  for (let i = 0; i < sz * sz; i++) {
+    const piece = PUZ.tiles[i];
+    const isBlank = PUZ.mode === "slide" && !PUZ.won && piece === blankPiece;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "puzzle-tile";
+    const r = Math.floor(i / sz), col = i % sz;
+    if (isBlank) {
+      btn.classList.add("is-blank");
+      btn.setAttribute("aria-label", `Empty slot row ${r + 1} column ${col + 1}`);
+    } else {
+      const movable = PUZ.mode === "slide" && !PUZ.won && (r === br || col === bc);
+      if (movable) btn.classList.add("is-movable");
+      if (PUZ.selected === i) btn.classList.add("is-selected");
+      if (!PUZ.won && piece === i) btn.classList.add("is-correct");
+      btn.setAttribute("aria-label", `Tile ${piece + 1} at row ${r + 1} column ${col + 1}`);
+
+      const tc = document.createElement("canvas");
+      tc.width = 120; tc.height = 80;
+      const tctx = tc.getContext("2d");
+      if (src) {
+        const pr = Math.floor(piece / sz), pc = piece % sz;
+        const sw = src.w / sz, sh = src.h / sz;
+        tctx.drawImage(src.el, pc * sw, pr * sh, sw, sh, 0, 0, tc.width, tc.height);
+      }
+      btn.appendChild(tc);
+
+      if (PUZ.showNums && !PUZ.won) {
+        const badge = document.createElement("span");
+        badge.className = "puzzle-tile-num";
+        badge.textContent = String(piece + 1);
+        badge.setAttribute("aria-hidden", "true");
+        btn.appendChild(badge);
+      }
+    }
+    btn.addEventListener("click", () => handlePuzzleTileTap(i));
+    board.appendChild(btn);
+  }
+}
+
+function startPuzzleTimer() {
+  if (PUZ.timerId) return;
+  PUZ.timerId = setInterval(() => {
+    if (activeGame === "puzzle" && !PUZ.won) {
+      PUZ.elapsed++;
+      document.getElementById("puzTime").textContent = formatPuzTime(PUZ.elapsed);
+    }
+  }, 1000);
+}
+
+function switchGameMode(targetMode) {
+  initAudio(); if (AC && AC.state === "suspended") AC.resume();
+  const next = targetMode || (activeGame === "arena" ? "puzzle" : "arena");
+  activeGame = next;
+  const intro = document.getElementById("introModal");
+  if (intro) intro.style.display = "none";
+
+  if (next === "puzzle") {
+    if (showSearch) closeSearch();
+    if (phase === "play" && !paused) togglePause();
+    speechQueue.length = 0;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    activeSpeech = null;
+    arenaSectionEl.hidden = true;
+    puzzleSectionEl.hidden = false;
+    activeModeLabel.textContent = "2/2 PUZZLE";
+    nextGameBtnText.textContent = "NEXT: ARENA ⇄";
+    nextGameBtn.setAttribute("aria-label", "Switch to Boost Flag Rush Arena game");
+    document.title = "BOOST FLAG RUSH v4.4.0 — Flag Puzzle (2-in-1)";
+    startPuzzleTimer();
+    if (!PUZ.tiles.length) loadNextFlagPuzzle(false);
+    else renderPuzzleBoard();
+    tone(700, 0.08, "triangle", 0.08, 960);
+  } else {
+    puzzleSectionEl.hidden = true;
+    arenaSectionEl.hidden = false;
+    activeModeLabel.textContent = "1/2 ARENA";
+    nextGameBtnText.textContent = "NEXT: PUZZLE ⇄";
+    nextGameBtn.setAttribute("aria-label", "Switch to Flag Puzzle game");
+    document.title = "BOOST FLAG RUSH v4.4.0 — 2-in-1 Flag Arena & Puzzle";
+    resize();
+    tone(520, 0.08, "triangle", 0.08, 760);
+  }
+}
+
+document.getElementById("topSettingsBtn").addEventListener("click", openSettingsModal);
+nextGameBtn.addEventListener("click", () => switchGameMode());
+introPuzzleBtn.addEventListener("click", () => {
+  switchGameMode("puzzle");
+  speak(`Flag Puzzle mode! Solve the flag of ${PUZ.ct.n}!`);
+});
+document.getElementById("puzNextFlagBtn").addEventListener("click", () => loadNextFlagPuzzle(true));
+document.getElementById("puzWinNextBtn").addEventListener("click", () => loadNextFlagPuzzle(true));
+document.getElementById("puzShuffleBtn").addEventListener("click", () => { shufflePuzzleTiles(); tone(440, 0.06, "sine", 0.07); });
+document.getElementById("puzModeBtn").addEventListener("click", () => {
+  PUZ.mode = PUZ.mode === "slide" ? "swap" : "slide";
+  shufflePuzzleTiles();
+  tone(600, 0.07, "triangle", 0.07);
+});
+document.getElementById("puzSizeBtn").addEventListener("click", () => {
+  PUZ.size = PUZ.size === 3 ? 4 : PUZ.size === 4 ? 5 : 3;
+  shufflePuzzleTiles();
+  tone(640, 0.07, "triangle", 0.07);
+});
+document.getElementById("puzNumsBtn").addEventListener("click", () => {
+  PUZ.showNums = !PUZ.showNums;
+  updatePuzzleHUD();
+  renderPuzzleBoard();
+});
+document.getElementById("puzPeekBtn").addEventListener("click", () => {
+  PUZ.peekOn = !PUZ.peekOn;
+  updatePuzzleHUD();
 });
 
 window.__ff = secs => { const n = Math.round(secs * 60); for (let i = 0; i < n && phase === "play"; i++) tick(1 / 60); return {alive: alive.length, elim: elimCount, t: roundT.toFixed(1), phase}; };
-window.__state = () => ({phase, round, alive: alive.length, elim: elimCount, done: done.length, winners: winners.map(w => w.ct.n), flagScale, boostT, boostCooldown, loaded, total: TOTAL});
+window.__state = () => ({phase, activeGame, round, alive: alive.length, elim: elimCount, done: done.length, winners: winners.map(w => w.ct.n), flagScale, boostT, boostCooldown, loaded, total: TOTAL, puzzle: {country: PUZ.ct.n, size: PUZ.size, mode: PUZ.mode, moves: PUZ.moves, solved: PUZ.solvedCount, won: PUZ.won}});
 window.__emote = kind => pressEmotion(kind);
 </script>
 </body>
