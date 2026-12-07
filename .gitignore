@@ -13,6 +13,9 @@ android/keystore.properties
 service-account*.json
 firebase-admin*.json
 
+# --- Separate nested repos / assets ---
+FLAGS/
+
 # --- machine-specific / build outputs ---
 android/local.properties
 android/.gradle/
