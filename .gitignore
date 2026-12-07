@@ -1,6 +1,17 @@
-# --- Play Store signing material: NEVER commit ---
+# --- Play Store signing material & Secrets: NEVER commit ---
 android/keystore/
 android/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+*.env
+.env.local
+.env.production
+service-account*.json
+firebase-admin*.json
 
 # --- machine-specific / build outputs ---
 android/local.properties
@@ -28,5 +39,5 @@ tools/*.xml
 /tools/*.html
 /tools/rlog/
 
-# old iframe wrapper; docs/index.html is standalone
+# old iframe wrapper
 /boosthtml.html
