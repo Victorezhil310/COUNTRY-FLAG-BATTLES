@@ -30,6 +30,7 @@ tools/*.txt
 tools/*.json
 tools/*.css
 tools/*.xml
+tools/*.png
 *.log
 
 # --- IDE ---
