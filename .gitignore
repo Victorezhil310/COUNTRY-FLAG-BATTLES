@@ -1,18 +1,24 @@
 # ==============================================================================
 # GitHub Push Policy for Boost Flag Rush (COUNTRY-FLAG-BATTLES)
 #
-# PUSHED TO GITHUB (Tracked source, static site & Android project):
-#   - index.html, site.css, *.html, vercel.json, README.md, ADSENSE_SETUP_GUIDE.md
-#   - docs/ (GitHub Pages & Vercel output)
-#   - android/app/src/, build.gradle.kts, gradle.properties, settings.gradle.kts
-#   - tools/port_to_android.js, tools/gen_sitemap.js, tools/make_icon.ps1
+# PUSHED TO GITHUB (ONLY these 4 top-level items):
+#   - docs/        (live static website for GitHub Pages & Vercel)
+#   - vercel.json  (Vercel deployment config)
+#   - README.md    (repository documentation)
+#   - .gitignore   (push/ignore rules)
 #
-# UNPUSHED (LOCAL ONLY — ignored below, NEVER pushed to GitHub):
+# UNPUSHED (LOCAL ONLY — kept safe on PC, NEVER pushed to GitHub):
 # ==============================================================================
 
-# --- Play Store signing material & Secrets: NEVER commit ---
-android/keystore/
-android/keystore.properties
+# --- Local Android project, tools, release binaries & raw assets ---
+android/
+tools/
+release/
+FLAGS/
+*.aab
+*.apk
+
+# --- Signing keys & secrets ---
 *.jks
 *.keystore
 *.p12
@@ -25,44 +31,31 @@ android/keystore.properties
 service-account*.json
 firebase-admin*.json
 
-# --- Separate nested repos / local raw assets ---
-FLAGS/
-
-# --- Machine-specific Android SDK & Gradle build outputs ---
-android/local.properties
-android/.gradle/
-android/build/
-android/app/build/
-
-# --- Local SDK / Gradle / Bundletool installers & scratch files ---
-tools/gradledist/
-tools/cmdtools/
-tools/*.zip
-tools/*.jar
-tools/*.err
-tools/*.txt
-tools/*.json
-tools/*.css
-tools/*.xml
-tools/*.png
-/tools/apk*/
-/tools/*.apks
-/tools/*.html
-/tools/rlog/
+# --- Setup guides & IDE/OS scratch files ---
+ADSENSE_SETUP_GUIDE.md
+.idea/
+*.iml
 *.log
 *.tmp
 *.bak
 Thumbs.db
 .DS_Store
 
-# --- IDE files ---
-.idea/
-*.iml
-
-# --- Release binaries (.aab / .apk): keep locally in release/, NEVER push to GitHub ---
-release/
-*.aab
-*.apk
-
-# --- Legacy iframe wrapper ---
+# --- Local root duplicates & legacy files (live web files live in docs/) ---
+/index.html
+/about.html
+/community-guidelines.html
+/contact.html
+/cookie-policy.html
+/copyright.html
+/dmca.html
+/privacy-policy.html
+/privacy.html
+/terms-and-conditions.html
+/terms.html
+/site.css
+/ads.txt
+/app-ads.txt
+/robots.txt
+/sitemap.xml
 /boosthtml.html
