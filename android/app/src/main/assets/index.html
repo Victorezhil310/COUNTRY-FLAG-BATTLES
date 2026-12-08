@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b0518">
-<meta name="description" content="BOOST FLAG RUSH v4.4.0 — 2-in-1 Country Flag Arena & Flag Puzzle Game! Battle 196 country flags in the neon arena or tap to solve flag tile puzzles.">
+<meta name="description" content="BOOST FLAG RUSH v4.5.0 — 2-in-1 Country Flag Arena & Flag Puzzle Game! Battle 196 country flags in the neon arena or tap to solve flag tile puzzles.">
 <meta name="keywords" content="boost flag rush, flag rush game, flag puzzle game, country flag arena, country flags 07, flag battle royale, geography puzzle">
 <link rel="canonical" href="https://countryflagbattles.vercel.app/index.html">
 <meta name="google-adsense-account" content="ca-pub-3286584236618316">
-<title>BOOST FLAG RUSH v4.4.0 — 2-in-1 Flag Arena &amp; Puzzle</title>
+<title>BOOST FLAG RUSH v4.5.0 — 2-in-1 Flag Arena &amp; Puzzle</title>
 <style>@font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/montserrat-var.woff2") format("woff2")}</style>
 <link href="site.css" rel="stylesheet">
 <style>
@@ -470,7 +470,7 @@
 <body>
 <!-- Intro Splash Overlay -->
 <div id="introModal">
-  <div class="intro-badge">Version 4.4.0 · 2-IN-1 PRO</div>
+  <div class="intro-badge">Version 4.5.0 · 2-IN-1 PRO</div>
   <h1 class="intro-logo-title">BOOST FLAG RUSH</h1>
   <div class="intro-sub-title">COUNTRY FLAGS 07 · ARENA &amp; PUZZLE</div>
 
@@ -2061,7 +2061,7 @@ function switchGameMode(targetMode) {
     activeModeLabel.textContent = "2/2 PUZZLE";
     nextGameBtnText.textContent = "NEXT: ARENA ⇄";
     nextGameBtn.setAttribute("aria-label", "Switch to Boost Flag Rush Arena game");
-    document.title = "BOOST FLAG RUSH v4.4.0 — Flag Puzzle (2-in-1)";
+    document.title = "BOOST FLAG RUSH v4.5.0 — Flag Puzzle (2-in-1)";
     startPuzzleTimer();
     if (!PUZ.tiles.length) loadNextFlagPuzzle(false);
     else renderPuzzleBoard();
@@ -2072,7 +2072,7 @@ function switchGameMode(targetMode) {
     activeModeLabel.textContent = "1/2 ARENA";
     nextGameBtnText.textContent = "NEXT: PUZZLE ⇄";
     nextGameBtn.setAttribute("aria-label", "Switch to Flag Puzzle game");
-    document.title = "BOOST FLAG RUSH v4.4.0 — 2-in-1 Flag Arena & Puzzle";
+    document.title = "BOOST FLAG RUSH v4.5.0 — 2-in-1 Flag Arena & Puzzle";
     resize();
     tone(520, 0.08, "triangle", 0.08, 760);
   }

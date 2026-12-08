@@ -15,14 +15,11 @@
 -keep class com.victorflagsa.boostflagrush.MainActivity** { *; }
 -keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$TtsBridge { *; }
 -keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$PlayGamesBridge { *; }
--keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$AdMobBridge { *; }
 -keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$IntegrityBridge { *; }
 -keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$FeedbackBridge { *; }
 -keepclassmembers class com.victorflagsa.boostflagrush.MainActivity$UnityAdsBridge { *; }
 
-# Preserve Google Play Services Ads, Games, Integrity API, & Unity Ads classes
--keep class com.google.android.gms.ads.** { *; }
--keep class com.google.ads.** { *; }
+# Preserve Google Play Services Games, Integrity API, & Unity Ads classes
 -keep class com.google.android.gms.games.** { *; }
 -keep class com.google.android.play.core.integrity.** { *; }
 -keep class com.unity3d.ads.** { *; }

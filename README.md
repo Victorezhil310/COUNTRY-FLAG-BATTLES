@@ -1,4 +1,4 @@
-# Boost Flag Rush (v4.4.0) — 2-in-1 Country Flag Arena & Flag Puzzle
+# Boost Flag Rush (v4.5.0) — 2-in-1 Country Flag Arena & Flag Puzzle
 
 196 country flags bounce inside a neon ring with one moving gap. Every flag that escapes through
 the gap is eliminated with an emoji reaction and a spoken line; the last flag standing wins the
@@ -14,13 +14,13 @@ Use the top **2-IN-1 NEXT ⇄** switcher button anytime to switch back and forth
 
 The website uses Google AdSense (`ca-pub-3286584236618316`, slot `9982294506`). AMP ad tags
 are intentionally not used: these pages are standard HTML, not AMP documents. The Android app
-uses the native Google Mobile Ads SDK and its configured AdMob placements.
+uses Unity Ads (without AdMob units).
 
 ## Android
 
 The app is a `WebView` around `android/app/src/main/assets/index.html`. All 196 flags and the
 Montserrat variable font ship inside the bundle, so the game itself remains playable offline.
-The app also uses Google Mobile Ads, Firebase Analytics, Play Games Services, Play Integrity, and
+The app also uses Firebase Analytics, Play Games Services, Play Integrity, and
 Unity Ads, which require network access and should be reflected in the Play Console declarations.
 
 | | |
@@ -62,8 +62,8 @@ cannot recover the app. Back both up outside this machine.
 
 | Artifact | Size | Use |
 |---|---|---|
-| `release/BoostFlagRush-v4.4.0.aab` | generated on release | upload this to Play Console |
-| `release/BoostFlagRush-v4.4.0.apk` | generated on release | sideload for testing only |
+| `release/BoostFlagRush-v4.5.0.aab` | generated on release | upload this to Play Console |
+| `release/BoostFlagRush-v4.5.0.apk` | generated on release | sideload for testing only |
 
 The 100 MB figure is Play's **legacy single-APK cap**, and it does not bind an app published as a bundle. Bundles
 get a far larger allowance (roughly 200 MB compressed for the base module, more via install-time feature
@@ -89,8 +89,8 @@ copy by `tools/port_to_android.js` — Google crawls the site, not the app binar
 
 1. `targetSdk` is already 36 (Android 16), above the Android 13 requirement. Upload `app-release.aab`
    to a new release in Play Console.
-2. Complete **App content → Advertising ID** and **Data safety** based on the enabled AdMob,
-   Firebase, Play Games, and Unity SDK features and their current Google Play disclosures.
+2. Complete **App content → Advertising ID** and **Data safety** based on the enabled
+   Firebase, Play Games, Play Integrity, and Unity Ads SDK features and their current Google Play disclosures.
 4. Store listing: use `play/play_store_icon_512.png` as the app icon plus 2+ screenshots.
 5. Content rating questionnaire, then a testing track before production.
 

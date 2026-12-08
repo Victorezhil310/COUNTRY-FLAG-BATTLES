@@ -1,6 +1,6 @@
-# Google AdSense setup (v4.4.0)
+# Google AdSense setup (v4.5.0)
 
-**Project:** BOOST FLAG RUSH v4.4.0 — Country Flag Arena Game
+**Project:** BOOST FLAG RUSH v4.5.0 — Country Flag Arena Game
 **Developer:** Victor Ezhil  
 **AdSense Publisher ID:** `ca-pub-3286584236618316`  
 **Site Domain:** `https://countryflagbattles.vercel.app`
@@ -11,7 +11,7 @@
 
 The website is standard HTML, not AMP. It loads the AdSense library once per page and uses a
 responsive display unit with publisher `ca-pub-3286584236618316` and slot `9982294506`.
-The Android app uses native AdMob placements; website AdSense markup is removed from its bundled
+The Android app removes AdMob units and strips website AdSense markup from its bundled
 offline WebView page.
 
 ```html
@@ -48,4 +48,4 @@ Ensure `ads.txt` is accessible at the root of your domain:
 `app-ads.txt` is separate and is used by the Android advertising setup.
 
 ---
-*Boost Flag Rush v4.4.0 · Developed by Victor Ezhil*
+*Boost Flag Rush v4.5.0 · Developed by Victor Ezhil*

@@ -102,8 +102,7 @@ sub(
 
 if (html === before) throw new Error("nothing changed");
 
-// Search Console and AdSense run on the website. Android uses its native AdMob
-// placements instead of embedding website ads in the offline WebView asset.
+// Search Console and AdSense run on the website. Android strips website AdSense markup.
 if (!forDocs) {
   html = html.replace(/\n<meta name="google-site-verification"[^>]*>/g, "");
   console.log("ok: stripped search-console verification metas");

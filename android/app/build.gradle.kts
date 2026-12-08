@@ -19,8 +19,8 @@ android {
         applicationId = "com.victorflagsa.boostflagrush"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "4.4.0"
+        versionCode = 9
+        versionName = "4.5.0"
     }
 
     signingConfigs {
@@ -56,7 +56,6 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:33.10.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.android.gms:play-services-games-v2:20.1.2")
-    implementation("com.google.android.gms:play-services-ads:23.6.0")
     implementation("com.google.android.play:integrity:1.4.0")
     implementation("com.unity3d.ads:unity-ads:4.12.5")
 }

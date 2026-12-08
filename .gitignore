@@ -1,12 +1,12 @@
 # ==============================================================================
 # GitHub Push Policy for Boost Flag Rush (COUNTRY-FLAG-BATTLES)
 #
-# PUSHED TO GITHUB (Tracked source, static site, Android project & v4.4.0 release):
+# PUSHED TO GITHUB (Tracked source, static site, Android project & v4.5.0 release):
 #   - index.html, site.css, *.html, vercel.json, README.md, ADSENSE_SETUP_GUIDE.md
 #   - docs/ (GitHub Pages & Vercel output)
 #   - android/app/src/, build.gradle.kts, gradle.properties, settings.gradle.kts
 #   - tools/port_to_android.js, tools/gen_sitemap.js, tools/make_icon.ps1
-#   - release/BoostFlagRush-v4.4.0.aab, release/BoostFlagRush-v4.4.0.apk
+#   - release/BoostFlagRush-v4.5.0.aab, release/BoostFlagRush-v4.5.0.apk
 #
 # UNPUSHED (LOCAL ONLY — ignored below, NEVER pushed to GitHub):
 # ==============================================================================
@@ -60,12 +60,13 @@ Thumbs.db
 .idea/
 *.iml
 
-# --- Old superseded release binaries (only current v4.4.0 stays tracked) ---
+# --- Old superseded release binaries (only current v4.5.0 stays tracked) ---
 release/*-v1.*
 release/*-v4.0.*
 release/*-v4.1.*
 release/*-v4.2.*
 release/*-v4.3.*
+release/*-v4.4.*
 
 # --- Legacy iframe wrapper ---
 /boosthtml.html
